@@ -7,32 +7,88 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    --color-foreground-soft: var(--foreground-soft);
     --font-sans: "Space Grotesk", system-ui, sans-serif;
     --font-mono: "Space Mono", monospace;
     --color-lime: var(--lime);
+    --color-lime-hover: var(--lime-hover);
+    --color-lime-foreground: var(--lime-foreground);
     --color-lime-dark: var(--lime-dark);
     --color-border: var(--border);
+    --color-border-strong: var(--border-strong);
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
+    --color-whatsapp: var(--whatsapp);
+    --color-whatsapp-strong: var(--whatsapp-strong);
 }
 
+/* ── Light theme (default) ───────────────────────────── */
 :root {
+    color-scheme: light;
+    --background: #f7f7f3;
+    --foreground: #111109;
+    --foreground-soft: #37372f;
+    --card: #ffffff;
+    --card-foreground: #15150f;
+    --muted: #eaeae1;
+    --muted-foreground: #4f4f45;
+    --border: #d5d5ca;
+    --border-strong: #b1b1a5;
+    --lime: #46700b;
+    --lime-hover: #35540a;
+    --lime-foreground: #ffffff;
+    --lime-dark: #35540a;
+    --lime-glow: rgba(70, 112, 11, 0.18);
+    --accent: #46700b;
+    --accent-foreground: #ffffff;
+    --whatsapp: #0f7a6c;
+    --whatsapp-strong: #0b6357;
+    --grid-line: rgba(70, 112, 11, 0.06);
+    --grid-line-strong: rgba(70, 112, 11, 0.09);
+    --surface-glow: rgba(70, 112, 11, 0.06);
+
+    /* Service category accents, darkened for contrast on paper */
+    --cat-build: #46700b;
+    --cat-grow: #1d4ed8;
+    --cat-create: #be185d;
+    --cat-media: #6d28d9;
+    --cat-technology: #b45309;
+}
+
+/* ── Dark theme ─────────────────────────────────────── */
+.dark {
+    color-scheme: dark;
     --background: #0a0a0a;
     --foreground: #fafafa;
+    --foreground-soft: #a3a3a3;
     --card: #111111;
     --card-foreground: #fafafa;
     --muted: #1a1a1a;
     --muted-foreground: #737373;
     --border: #262626;
+    --border-strong: #404040;
     --lime: #a3e635;
+    --lime-hover: #bef264;
+    --lime-foreground: #0a0a0a;
     --lime-dark: #65a30d;
     --lime-glow: rgba(163, 230, 53, 0.3);
     --accent: #a3e635;
     --accent-foreground: #0a0a0a;
+    --whatsapp: #25d366;
+    --whatsapp-strong: #20bd5a;
+    --grid-line: rgba(163, 230, 53, 0.02);
+    --grid-line-strong: rgba(163, 230, 53, 0.05);
+    --surface-glow: rgba(163, 230, 53, 0.1);
+
+    --cat-build: #a3e635;
+    --cat-grow: #60a5fa;
+    --cat-create: #f472b6;
+    --cat-media: #a78bfa;
+    --cat-technology: #fbbf24;
 }
 
 * {
@@ -48,6 +104,7 @@ body {
     color: var(--foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom Scrollbar */
@@ -60,7 +117,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--border);
+    background: var(--border-strong);
     border-radius: 3px;
 }
 
@@ -84,12 +141,12 @@ body {
 /* Glow Effects */
 .glow-lime {
     box-shadow:
-        0 0 20px rgba(163, 230, 53, 0.3),
+        0 0 20px var(--lime-glow),
         0 0 40px rgba(163, 230, 53, 0.1);
 }
 
 .glow-text {
-    text-shadow: 0 0 20px rgba(163, 230, 53, 0.5);
+    text-shadow: 0 0 20px var(--lime-glow);
 }
 
 /* Animated Border Gradient */
@@ -159,8 +216,16 @@ body {
 /* Grid Background */
 .grid-bg {
     background-image:
-        linear-gradient(rgba(163, 230, 53, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(163, 230, 53, 0.03) 1px, transparent 1px);
+        linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Full-viewport grid overlay used behind the page content */
+.grid-overlay {
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 50px 50px;
 }
 
@@ -174,7 +239,7 @@ body {
 
 /* Tab Active State */
 .tab-active {
-    background-color: rgba(163, 230, 53, 0.1);
+    background-color: color-mix(in srgb, var(--lime) 10%, transparent);
     border-color: var(--lime);
     color: var(--lime);
 }
@@ -185,8 +250,8 @@ body {
 }
 
 .card-hover:hover {
-    border-color: rgba(163, 230, 53, 0.3);
-    box-shadow: 0 0 30px rgba(163, 230, 53, 0.1);
+    border-color: color-mix(in srgb, var(--lime) 30%, transparent);
+    box-shadow: 0 0 30px var(--surface-glow);
 }
 
 /* Text Reveal Animation */
@@ -243,10 +308,15 @@ body {
     transition: transform 0.1s ease;
 }
 
+/* In light mode a difference-blended dot turns black — normal blending keeps it on-brand */
+html:not(.dark) .cursor-dot {
+    mix-blend-mode: normal;
+}
+
 /* Button Styles */
 .btn-lime {
     background-color: var(--lime);
-    color: var(--background);
+    color: var(--lime-foreground);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -258,8 +328,8 @@ body {
 }
 
 .btn-lime:hover {
-    background-color: #bef264;
-    box-shadow: 0 0 30px rgba(163, 230, 53, 0.4);
+    background-color: var(--lime-hover);
+    box-shadow: 0 0 30px var(--lime-glow);
     transform: translateY(-1px);
 }
 
@@ -285,15 +355,14 @@ body {
 
 /* Selection */
 ::selection {
-    background-color: rgba(163, 230, 53, 0.3);
+    background-color: color-mix(in srgb, var(--lime) 25%, transparent);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Article Prose Styling */
 .prose-custom {
     font-family: var(--font-sans);
-    color: #a3a3a3;
+    color: var(--foreground-soft);
     line-height: 1.8;
 }
 
@@ -301,7 +370,7 @@ body {
     font-family: var(--font-mono);
     font-size: 2rem;
     font-weight: 700;
-    color: white;
+    color: var(--foreground);
     margin-top: 2.5rem;
     margin-bottom: 1rem;
     letter-spacing: -0.02em;
@@ -311,7 +380,7 @@ body {
     font-family: var(--font-mono);
     font-size: 1.5rem;
     font-weight: 600;
-    color: white;
+    color: var(--foreground);
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     letter-spacing: -0.01em;
@@ -321,7 +390,7 @@ body {
     font-family: var(--font-mono);
     font-size: 1.25rem;
     font-weight: 600;
-    color: white;
+    color: var(--foreground);
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
 }
@@ -333,27 +402,28 @@ body {
 }
 
 .prose-custom strong {
-    color: #a3e635;
+    color: var(--lime);
     font-weight: 600;
 }
 
 .prose-custom em {
     font-style: italic;
-    color: #d4d4d4;
+    color: var(--foreground);
 }
 
 .prose-custom a {
-    color: #a3e635;
+    color: var(--lime);
     text-decoration: underline;
     text-underline-offset: 2px;
     transition: color 0.2s;
 }
 
 .prose-custom a:hover {
-    color: #bef264;
+    color: var(--lime-hover);
 }
 
-.prose-custom ul, .prose-custom ol {
+.prose-custom ul,
+.prose-custom ol {
     margin-bottom: 1.25rem;
     padding-left: 1.5rem;
 }
@@ -365,20 +435,20 @@ body {
 }
 
 .prose-custom li::marker {
-    color: #a3e635;
+    color: var(--lime);
 }
 
 .prose-custom blockquote {
-    border-left: 2px solid #a3e635;
+    border-left: 2px solid var(--lime);
     padding-left: 1.25rem;
     margin: 1.5rem 0;
-    color: #737373;
+    color: var(--muted-foreground);
     font-style: italic;
 }
 
 .prose-custom pre {
-    background: #111111;
-    border: 1px solid #262626;
+    background: var(--card);
+    border: 1px solid var(--border);
     padding: 1.25rem;
     margin: 1.5rem 0;
     overflow-x: auto;
@@ -390,35 +460,53 @@ body {
 .prose-custom code {
     font-family: var(--font-mono);
     font-size: 0.875em;
-    background: #1a1a1a;
+    background: var(--muted);
     padding: 0.15em 0.4em;
     border-radius: 2px;
-    color: #a3e635;
+    color: var(--lime);
 }
 
 .prose-custom pre code {
     background: none;
     padding: 0;
-    color: #a3a3a3;
+    color: var(--foreground-soft);
 }
 
 .prose-custom hr {
     border: none;
-    border-top: 1px solid #262626;
+    border-top: 1px solid var(--border);
     margin: 2rem 0;
 }
 
 .prose-custom img {
     max-width: 100%;
     height: auto;
-    border: 1px solid #262626;
+    border: 1px solid var(--border);
     margin: 1.5rem 0;
 }
 
 /* Code highlight overrides */
-.prose-custom .hljs-keyword { color: #a3e635; }
-.prose-custom .hljs-string { color: #fbbf24; }
-.prose-custom .hljs-comment { color: #525252; }
-.prose-custom .hljs-function { color: #60a5fa; }
-.prose-custom .hljs-number { color: #f472b6; }
-.prose-custom .hljs-type { color: #a78bfa; }
+.prose-custom .hljs-keyword { color: var(--lime); }
+.prose-custom .hljs-string { color: #b45309; }
+.prose-custom .hljs-comment { color: var(--muted-foreground); }
+.prose-custom .hljs-function { color: #1d4ed8; }
+.prose-custom .hljs-number { color: #be185d; }
+.prose-custom .hljs-type { color: #6d28d9; }
+
+.dark .prose-custom .hljs-string { color: #fbbf24; }
+.dark .prose-custom .hljs-function { color: #60a5fa; }
+.dark .prose-custom .hljs-number { color: #f472b6; }
+.dark .prose-custom .hljs-type { color: #a78bfa; }
+.dark .prose-custom .hljs-comment { color: #525252; }
+
+/* Native form controls follow the active theme */
+input,
+textarea,
+select {
+    color-scheme: inherit;
+}
+
+select option {
+    background-color: var(--card);
+    color: var(--foreground);
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "./ThemeProvider";
 
 interface Particle {
   x: number;
@@ -18,6 +19,7 @@ export default function PixelParticles() {
   const particlesRef = useRef<Particle[]>([]);
   const mouseRef = useRef({ x: 0, y: 0 });
   const animationRef = useRef<number | null>(null);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -25,6 +27,13 @@ export default function PixelParticles() {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    // Read the accent straight from the theme tokens so the particles stay
+    // legible on both the light and the dark background.
+    const accent =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--lime")
+        .trim() || "#a3e635";
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -70,7 +79,7 @@ export default function PixelParticles() {
       ctx.translate(x, y);
       ctx.rotate(rotation);
       ctx.globalAlpha = opacity;
-      ctx.fillStyle = "#a3e635";
+      ctx.fillStyle = accent;
 
       // Draw a pixelated shape (4x4 grid with some cells filled)
       const cellSize = size / 4;
@@ -145,13 +154,13 @@ export default function PixelParticles() {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [resolvedTheme]);
 
   return (
     <canvas
       ref={canvasRef}
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ mixBlendMode: "screen" }}
+      style={{ mixBlendMode: resolvedTheme === "dark" ? "screen" : "multiply" }}
     />
   );
 }

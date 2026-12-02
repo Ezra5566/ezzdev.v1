@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Lock, Search } from "lucide-react";
 import Link from "next/link";
+import { useI18n } from "./I18nProvider";
+import { translateLabel } from "../../lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,7 +26,13 @@ const WireframeVisual = ({ category }: { category: string }) => {
   const visuals: Record<string, React.ReactNode> = {
     AI: (
       <svg viewBox="0 0 200 200" className="w-full h-full">
-        <g stroke="#a3e635" strokeWidth="1" fill="none" opacity="0.5">
+        <g
+          className="text-lime"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.5"
+        >
           <circle cx="100" cy="100" r="60" />
           <circle cx="100" cy="100" r="40" />
           <circle cx="100" cy="100" r="20" />
@@ -37,7 +45,13 @@ const WireframeVisual = ({ category }: { category: string }) => {
     ),
     "Software Engineering": (
       <svg viewBox="0 0 200 200" className="w-full h-full">
-        <g stroke="#a3e635" strokeWidth="1" fill="none" opacity="0.5">
+        <g
+          className="text-lime"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.5"
+        >
           <rect x="40" y="40" width="120" height="120" rx="4" />
           <rect x="55" y="55" width="40" height="20" rx="2" />
           <rect x="105" y="55" width="40" height="20" rx="2" />
@@ -49,7 +63,13 @@ const WireframeVisual = ({ category }: { category: string }) => {
     ),
     Cybersecurity: (
       <svg viewBox="0 0 200 200" className="w-full h-full">
-        <g stroke="#a3e635" strokeWidth="1" fill="none" opacity="0.5">
+        <g
+          className="text-lime"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.5"
+        >
           <path d="M100 30 L160 60 L160 120 C160 150 130 170 100 180 C70 170 40 150 40 120 L40 60 Z" />
           <circle cx="100" cy="110" r="20" />
           <line x1="100" y1="130" x2="100" y2="150" />
@@ -59,7 +79,13 @@ const WireframeVisual = ({ category }: { category: string }) => {
     ),
     "System Design": (
       <svg viewBox="0 0 200 200" className="w-full h-full">
-        <g stroke="#a3e635" strokeWidth="1" fill="none" opacity="0.5">
+        <g
+          className="text-lime"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.5"
+        >
           <rect x="80" y="30" width="40" height="30" rx="2" />
           <rect x="30" y="100" width="40" height="30" rx="2" />
           <rect x="130" y="100" width="40" height="30" rx="2" />
@@ -73,13 +99,28 @@ const WireframeVisual = ({ category }: { category: string }) => {
     ),
     "Web Development": (
       <svg viewBox="0 0 200 200" className="w-full h-full">
-        <g stroke="#a3e635" strokeWidth="1" fill="none" opacity="0.5">
+        <g
+          className="text-lime"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.5"
+        >
           <rect x="40" y="50" width="120" height="90" rx="4" />
           <line x1="40" y1="70" x2="160" y2="70" />
           <circle cx="52" cy="60" r="3" />
           <circle cx="62" cy="60" r="3" />
           <circle cx="72" cy="60" r="3" />
-          <text x="55" y="100" fill="#a3e635" fontSize="14" fontFamily="monospace" opacity="0.4">&lt;/&gt;</text>
+          <text
+            x="55"
+            y="100"
+            fill="currentColor"
+            fontSize="14"
+            fontFamily="monospace"
+            opacity="0.4"
+          >
+            &lt;/&gt;
+          </text>
         </g>
       </svg>
     ),
@@ -94,6 +135,7 @@ const WireframeVisualTyped = ({ category }: { category: string }) => {
 
 export default function Articles() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { t, locale } = useI18n();
   const [articles, setArticles] = useState<Article[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -105,7 +147,9 @@ export default function Articles() {
       .then((res) => res.json())
       .then((data) => {
         setArticles(data);
-        const cats = Array.from(new Set(data.map((a: Article) => a.category)));
+        const cats = Array.from(
+          new Set(data.map((a: Article) => a.category))
+        );
         setCategories(["All", ...cats] as string[]);
         setLoading(false);
       })
@@ -143,9 +187,7 @@ export default function Articles() {
       searchQuery === "" ||
       article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       article.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      article.tags.some((t) =>
-        t.toLowerCase().includes(searchQuery.toLowerCase())
-      );
+      article.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
 
@@ -156,28 +198,32 @@ export default function Articles() {
     <section
       ref={sectionRef}
       id="articles"
-      className="py-24 px-6 lg:px-12 border-t border-[#262626]"
+      className="py-24 px-6 lg:px-12 border-t border-border"
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
           <div className="lg:col-span-3">
-            <span className="font-mono text-xs text-[#737373] tracking-widest">
-              {'// ARTICLES'}
+            <span className="font-mono text-xs text-muted-foreground tracking-widest">
+              {t("articles.label")}
             </span>
           </div>
           <div className="lg:col-span-6">
-            <h2 className="font-mono text-2xl md:text-3xl text-white">
-              <span className="text-[#a3e635]">EXPORT</span>
-              <span className="text-white"> { "{ " }LATEST{ " }" }</span>
+            <h2 className="font-mono text-2xl md:text-3xl text-foreground">
+              <span className="text-lime">{t("articles.prefix")}</span>
+              <span className="text-foreground">
+                {" { "}
+                {t("articles.word")}
+                {" }"}
+              </span>
             </h2>
           </div>
           <div className="lg:col-span-3 flex justify-end">
             <a
               href="#"
-              className="font-mono text-xs text-[#737373] hover:text-[#a3e635] transition-colors flex items-center gap-2"
+              className="font-mono text-xs text-muted-foreground hover:text-lime transition-colors flex items-center gap-2"
             >
-              ALL_ARTICLES( ) <ArrowRight size={14} />
+              {t("articles.allCta")} <ArrowRight size={14} />
             </a>
           </div>
         </div>
@@ -188,14 +234,14 @@ export default function Articles() {
           <div className="relative max-w-md">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
             />
             <input
               type="text"
-              placeholder="SEARCH_ARTICLES( )"
+              placeholder={t("articles.search")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#111111] border border-[#262626] text-white font-mono text-xs tracking-widest pl-10 pr-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors placeholder:text-[#737373]"
+              className="w-full bg-card border border-border text-foreground font-mono text-xs tracking-widest pl-10 pr-4 py-3 focus:outline-none focus:border-lime transition-colors placeholder:text-muted-foreground"
             />
           </div>
 
@@ -207,11 +253,11 @@ export default function Articles() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`font-mono text-[10px] tracking-widest px-4 py-2 border transition-all duration-300 ${
                   selectedCategory === cat
-                    ? "bg-[#a3e635]/10 border-[#a3e635] text-[#a3e635]"
-                    : "border-[#262626] text-[#737373] hover:text-white hover:border-[#404040]"
+                    ? "bg-lime/10 border-lime text-lime"
+                    : "border-border text-muted-foreground hover:text-foreground hover:border-border-strong"
                 }`}
               >
-                {cat.toUpperCase()}
+                {cat === "All" ? t("articles.all") : translateLabel(locale, cat).toUpperCase()}
               </button>
             ))}
           </div>
@@ -220,8 +266,8 @@ export default function Articles() {
         {/* Loading State */}
         {loading && (
           <div className="text-center py-16">
-            <span className="font-mono text-xs text-[#737373] tracking-widest animate-pulse">
-              LOADING_ARTICLES( )...
+            <span className="font-mono text-xs text-muted-foreground tracking-widest animate-pulse">
+              {t("articles.loading")}
             </span>
           </div>
         )}
@@ -229,8 +275,8 @@ export default function Articles() {
         {/* Empty State */}
         {!loading && filteredArticles.length === 0 && (
           <div className="text-center py-16">
-            <span className="font-mono text-xs text-[#737373] tracking-widest">
-              NO_ARTICLES_FOUND( )
+            <span className="font-mono text-xs text-muted-foreground tracking-widest">
+              {t("articles.empty")}
             </span>
           </div>
         )}
@@ -239,63 +285,63 @@ export default function Articles() {
         {!loading && featuredArticle && (
           <div className="mb-12">
             <Link href={`/${featuredArticle.slug}`} className="block group">
-              <article className="grid grid-cols-1 lg:grid-cols-2 gap-8 border border-[#262626] bg-[#111111] p-6 lg:p-8 hover:border-[#a3e635]/30 transition-all duration-300">
+              <article className="grid grid-cols-1 lg:grid-cols-2 gap-8 border border-border bg-card p-6 lg:p-8 hover:border-lime/30 transition-all duration-300">
                 {/* Visual */}
-                <div className="relative h-48 lg:h-full min-h-[200px] border border-[#262626] bg-[#0a0a0a] overflow-hidden">
+                <div className="relative h-48 lg:h-full min-h-[200px] border border-border bg-background overflow-hidden">
                   <WireframeVisualTyped category={featuredArticle.category} />
-                  <div className="absolute inset-0 bg-[#a3e635]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute top-4 left-4">
-                    <span className="font-mono text-[10px] text-[#737373] tracking-widest">
-                      FEATURED
+                    <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
+                      {t("articles.featured")}
                     </span>
                   </div>
-                  <div className="absolute bottom-4 left-4 w-2 h-2 bg-[#a3e635]" />
+                  <div className="absolute bottom-4 left-4 w-2 h-2 bg-lime" />
                 </div>
 
                 {/* Content */}
                 <div className="flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="font-mono text-[10px] text-[#737373] tracking-widest">
-                        {featuredArticle.category.toUpperCase()}
+                      <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
+                        {translateLabel(locale, featuredArticle.category).toUpperCase()}
                       </span>
-                      <span className="text-[#262626]">|</span>
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="text-border">|</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         {featuredArticle.readingTime}
                       </span>
                       {featuredArticle.isPremium && (
                         <>
-                          <span className="text-[#262626]">|</span>
-                          <span className="font-mono text-[10px] text-[#a3e635] flex items-center gap-1">
+                          <span className="text-border">|</span>
+                          <span className="font-mono text-[10px] text-lime flex items-center gap-1">
                             <Lock size={10} />
-                            PREMIUM
+                            {t("articles.premium")}
                           </span>
                         </>
                       )}
                     </div>
-                    <h3 className="font-mono text-lg lg:text-xl text-[#a3e635] group-hover:text-[#bef264] transition-colors leading-tight mb-4">
+                    <h3 className="font-mono text-lg lg:text-xl text-lime group-hover:text-lime-hover transition-colors leading-tight mb-4">
                       {featuredArticle.title}
                     </h3>
-                    <p className="text-sm text-[#737373] leading-relaxed font-light mb-6">
+                    <p className="text-sm text-muted-foreground leading-relaxed font-light mb-6">
                       {featuredArticle.description}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {featuredArticle.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] text-[#737373] px-2 py-1 border border-[#262626]"
+                          className="font-mono text-[10px] text-muted-foreground px-2 py-1 border border-border"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <div className="pt-6 border-t border-[#262626] mt-6 flex justify-between items-center">
-                    <span className="font-mono text-[10px] text-[#737373]">
+                  <div className="pt-6 border-t border-border mt-6 flex justify-between items-center">
+                    <span className="font-mono text-[10px] text-muted-foreground">
                       {featuredArticle.date}
                     </span>
-                    <span className="font-mono text-[10px] text-[#737373] group-hover:text-[#a3e635] transition-colors flex items-center gap-2">
-                      READ( ) <ArrowRight size={12} />
+                    <span className="font-mono text-[10px] text-muted-foreground group-hover:text-lime transition-colors flex items-center gap-2">
+                      {t("articles.read")} <ArrowRight size={12} />
                     </span>
                   </div>
                 </div>
@@ -315,18 +361,18 @@ export default function Articles() {
               >
                 <article>
                   {/* Visual */}
-                  <div className="relative h-48 mb-6 border border-[#262626] bg-[#0a0a0a] overflow-hidden">
+                  <div className="relative h-48 mb-6 border border-border bg-background overflow-hidden">
                     <WireframeVisualTyped category={article.category} />
-                    <div className="absolute inset-0 bg-[#a3e635]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-lime/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="absolute top-4 left-4">
-                      <span className="font-mono text-[10px] text-[#737373] tracking-widest">
-                        {article.category.toUpperCase()}
+                      <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
+                        {translateLabel(locale, article.category).toUpperCase()}
                       </span>
                     </div>
-                    <div className="absolute bottom-4 left-4 w-2 h-2 bg-[#a3e635]" />
+                    <div className="absolute bottom-4 left-4 w-2 h-2 bg-lime" />
                     {article.isPremium && (
                       <div className="absolute top-4 right-4">
-                        <Lock size={12} className="text-[#a3e635]" />
+                        <Lock size={12} className="text-lime" />
                       </div>
                     )}
                   </div>
@@ -334,19 +380,19 @@ export default function Articles() {
                   {/* Content */}
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         {article.date}
                       </span>
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         {article.readingTime}
                       </span>
                     </div>
 
-                    <h3 className="font-mono text-sm text-[#a3e635] group-hover:text-[#bef264] transition-colors leading-tight">
+                    <h3 className="font-mono text-sm text-lime group-hover:text-lime-hover transition-colors leading-tight">
                       {article.title}
                     </h3>
 
-                    <p className="text-xs text-[#737373] leading-relaxed font-light">
+                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
                       {article.description}
                     </p>
 
@@ -354,7 +400,7 @@ export default function Articles() {
                       {article.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] text-[#737373] px-2 py-0.5 border border-[#262626]"
+                          className="font-mono text-[10px] text-muted-foreground px-2 py-0.5 border border-border"
                         >
                           {tag}
                         </span>
@@ -362,8 +408,8 @@ export default function Articles() {
                     </div>
 
                     <div className="pt-2">
-                      <span className="font-mono text-[10px] text-[#737373] group-hover:text-[#a3e635] transition-colors flex items-center gap-2">
-                        READ( ) <ArrowRight size={12} />
+                      <span className="font-mono text-[10px] text-muted-foreground group-hover:text-lime transition-colors flex items-center gap-2">
+                        {t("articles.read")} <ArrowRight size={12} />
                       </span>
                     </div>
                   </div>

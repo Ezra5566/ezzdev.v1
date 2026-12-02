@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,6 +16,9 @@ import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
 import CustomCursor from "../../components/CustomCursor";
 import { services, getCategoryById } from "../../../data/services";
+import { useI18n } from "../../components/I18nProvider";
+import { translateLabel } from "../../../lib/i18n";
+import { localizeService } from "../../../data/services.i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,12 +29,15 @@ const getWhatsAppLink = (phone: string, message?: string) => {
 
 export default function ServiceDetailPage() {
   const params = useParams();
+  const { t, locale } = useI18n();
   const pageRef = useRef<HTMLDivElement>(null);
 
-  const service = services.find((s) => s.slug === params.slug);
-  const category = service
-    ? getCategoryById(service.category)
-    : undefined;
+  const found = services.find((s) => s.slug === params.slug);
+  const service = useMemo(
+    () => (found ? localizeService(found, locale) : undefined),
+    [found, locale]
+  );
+  const category = service ? getCategoryById(service.category) : undefined;
 
   useEffect(() => {
     if (!service) return;
@@ -79,20 +85,20 @@ export default function ServiceDetailPage() {
 
   if (!service) {
     return (
-      <main className="relative min-h-screen bg-[#0a0a0a]">
+      <main className="relative min-h-screen bg-background">
         <Navigation />
         <div className="pt-32 pb-24 px-6 lg:px-12">
           <div className="max-w-[800px] mx-auto text-center">
-            <span className="font-mono text-xs text-[#737373] tracking-widest">
-              SERVICE_NOT_FOUND( )
+            <span className="font-mono text-xs text-muted-foreground tracking-widest">
+              {t("detail.notFound")}
             </span>
             <div className="mt-8">
               <Link
                 href="/services"
-                className="font-mono text-xs text-[#a3e635] hover:text-[#bef264] transition-colors flex items-center gap-2 justify-center"
+                className="font-mono text-xs text-lime hover:text-lime-hover transition-colors flex items-center gap-2 justify-center"
               >
                 <ArrowLeft size={14} />
-                BACK_TO_SERVICES( )
+                {t("detail.backToServices")}
               </Link>
             </div>
           </div>
@@ -105,7 +111,7 @@ export default function ServiceDetailPage() {
   return (
     <main
       ref={pageRef}
-      className="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden"
+      className="relative min-h-screen bg-background overflow-x-hidden"
     >
       <CustomCursor />
       <Navigation />
@@ -116,49 +122,52 @@ export default function ServiceDetailPage() {
           <div className="mb-12">
             <Link
               href="/services"
-              className="font-mono text-[10px] text-[#737373] hover:text-[#a3e635] transition-colors tracking-widest flex items-center gap-2"
+              className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest flex items-center gap-2"
             >
               <ArrowLeft size={12} />
-              ALL_SERVICES( )
+              {t("detail.allServices")}
             </Link>
           </div>
 
           {/* Header */}
           <header className="mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <span className="font-mono text-[10px] text-[#737373] tracking-widest px-2 py-1 border border-[#262626]">
-                {category?.name || service.category.toUpperCase()}
+              <span className="font-mono text-[10px] text-muted-foreground tracking-widest px-2 py-1 border border-border">
+                {translateLabel(
+                  locale,
+                  category?.name ?? service.category.toUpperCase()
+                )}
               </span>
             </div>
-            <h1 className="service-detail-title font-mono text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6 leading-tight">
+            <h1 className="service-detail-title font-mono text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 leading-tight">
               {service.title}
             </h1>
-            <p className="text-lg text-[#737373] font-light leading-relaxed max-w-2xl">
+            <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-2xl">
               {service.tagline}
             </p>
           </header>
 
           {/* Description */}
           <div className="service-detail-content mb-16">
-            <p className="text-sm text-[#a3a3a3] leading-relaxed font-light text-lg">
+            <p className="text-sm text-foreground-soft leading-relaxed font-light text-lg">
               {service.description}
             </p>
           </div>
 
           {/* Who It's For */}
           <div className="service-detail-content mb-16">
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-              WHO_ITS_FOR:
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+              {t("detail.forWhom")}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.forWhom.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-2 text-sm text-[#a3a3a3]"
+                  className="flex items-start gap-2 text-sm text-foreground-soft"
                 >
                   <ChevronRight
                     size={14}
-                    className="text-[#a3e635] mt-0.5 flex-shrink-0"
+                    className="text-lime mt-0.5 flex-shrink-0"
                   />
                   <span className="font-light">{item}</span>
                 </div>
@@ -168,18 +177,18 @@ export default function ServiceDetailPage() {
 
           {/* Features */}
           <div className="service-detail-content mb-16">
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-              WHAT_WE_OFFER:
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+              {t("detail.offer")}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.features.map((feat) => (
                 <div
                   key={feat}
-                  className="flex items-start gap-2 text-sm text-[#a3a3a3]"
+                  className="flex items-start gap-2 text-sm text-foreground-soft"
                 >
                   <Check
                     size={14}
-                    className="text-[#a3e635] mt-0.5 flex-shrink-0"
+                    className="text-lime mt-0.5 flex-shrink-0"
                   />
                   <span className="font-light">{feat}</span>
                 </div>
@@ -189,18 +198,18 @@ export default function ServiceDetailPage() {
 
           {/* Deliverables */}
           <div className="service-detail-content mb-16">
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-              WHAT_YOU_GET:
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+              {t("detail.deliverables")}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.deliverables.map((del) => (
                 <div
                   key={del}
-                  className="flex items-start gap-2 text-sm text-[#a3a3a3]"
+                  className="flex items-start gap-2 text-sm text-foreground-soft"
                 >
                   <Check
                     size={14}
-                    className="text-[#a3e635] mt-0.5 flex-shrink-0"
+                    className="text-lime mt-0.5 flex-shrink-0"
                   />
                   <span className="font-light">{del}</span>
                 </div>
@@ -210,16 +219,16 @@ export default function ServiceDetailPage() {
 
           {/* Complexity */}
           <div className="service-detail-content mb-16">
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-              COMPLEXITY_LEVELS:
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+              {t("detail.complexity")}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.complexity.map((level) => (
                 <div
                   key={level}
-                  className="p-4 border border-[#262626] bg-[#111111]"
+                  className="p-4 border border-border bg-card"
                 >
-                  <span className="text-sm text-[#a3a3a3] font-light">
+                  <span className="text-sm text-foreground-soft font-light">
                     {level}
                   </span>
                 </div>
@@ -229,25 +238,25 @@ export default function ServiceDetailPage() {
 
           {/* Process */}
           <div className="mb-16">
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-6">
-              HOW_WE_WORK:
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-6">
+              {t("detail.process")}
             </span>
             <div className="process-steps space-y-0">
               {service.process.map((step) => (
                 <div
                   key={step.step}
-                  className="process-step flex gap-6 p-6 border-l-2 border-[#262626] hover:border-[#a3e635] transition-colors"
+                  className="process-step flex gap-6 p-6 border-l-2 border-border hover:border-lime transition-colors"
                 >
                   <div className="flex-shrink-0">
-                    <span className="font-mono text-2xl text-[#a3e635] font-bold">
+                    <span className="font-mono text-2xl text-lime font-bold">
                       {step.step}
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-mono text-sm text-white mb-1">
+                    <h3 className="font-mono text-sm text-foreground mb-1">
                       {step.title}
                     </h3>
-                    <p className="text-xs text-[#737373] font-light leading-relaxed">
+                    <p className="text-xs text-muted-foreground font-light leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -257,20 +266,19 @@ export default function ServiceDetailPage() {
           </div>
 
           {/* CTA */}
-          <div className="border border-[#262626] bg-[#111111] p-8 lg:p-12 text-center">
-            <h3 className="font-mono text-xl text-white mb-4">
-              Ready to get started?
+          <div className="border border-border bg-card p-8 lg:p-12 text-center">
+            <h3 className="font-mono text-xl text-foreground mb-4">
+              {t("detail.ctaTitle")}
             </h3>
-            <p className="text-sm text-[#737373] font-light mb-8 max-w-md mx-auto">
-              Tell us about your project and we&apos;ll get back to you with a
-              detailed quote.
+            <p className="text-sm text-muted-foreground font-light mb-8 max-w-md mx-auto">
+              {t("detail.ctaBody")}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/services#quote"
-                className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-colors flex items-center gap-2"
+                className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-colors flex items-center gap-2"
               >
-                GET_A_QUOTE( )
+                {t("detail.quote")}
                 <ArrowRight size={14} />
               </Link>
               <a
@@ -280,18 +288,18 @@ export default function ServiceDetailPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#25D366] text-white font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#20bd5a] transition-colors flex items-center gap-2"
+                className="bg-whatsapp text-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-whatsapp-strong transition-colors flex items-center gap-2"
               >
                 <MessageCircle size={14} />
-                WHATSAPP_US( )
+                {t("detail.whatsapp")}
               </a>
             </div>
           </div>
 
           {/* Related Services */}
           <div className="mt-16">
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-6">
-              RELATED_SERVICES:
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-6">
+              {t("detail.related")}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {services
@@ -303,12 +311,12 @@ export default function ServiceDetailPage() {
                   <Link
                     key={related.slug}
                     href={`/services/${related.slug}`}
-                    className="p-4 border border-[#262626] hover:border-[#a3e635]/30 transition-all group"
+                    className="p-4 border border-border hover:border-lime/30 transition-all group"
                   >
-                    <h4 className="font-mono text-xs text-white group-hover:text-[#a3e635] transition-colors mb-2">
+                    <h4 className="font-mono text-xs text-foreground group-hover:text-lime transition-colors mb-2">
                       {related.title}
                     </h4>
-                    <p className="text-[10px] text-[#737373] font-light">
+                    <p className="text-[10px] text-muted-foreground font-light">
                       {related.tagline}
                     </p>
                   </Link>

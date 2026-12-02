@@ -51,17 +51,17 @@ export default function AdminGate({
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center px-6">
+      <div className="min-h-screen bg-background flex items-center justify-center px-6">
         <div className="w-full max-w-sm">
-          <div className="border border-[#262626] bg-[#111111] p-8">
+          <div className="border border-border bg-card p-8">
             {/* Header */}
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 border border-[#a3e635]/30 flex items-center justify-center">
-                <Lock size={18} className="text-[#a3e635]" />
+              <div className="w-10 h-10 border border-lime/30 flex items-center justify-center">
+                <Lock size={18} className="text-lime" />
               </div>
               <div>
-                <h2 className="font-mono text-sm text-white">ADMIN_ACCESS</h2>
-                <p className="font-mono text-[10px] text-[#737373] tracking-widest">
+                <h2 className="font-mono text-sm text-foreground">ADMIN_ACCESS</h2>
+                <p className="font-mono text-[10px] text-muted-foreground tracking-widest">
                   AUTHORIZED_PERSONNEL_ONLY
                 </p>
               </div>
@@ -70,14 +70,14 @@ export default function AdminGate({
             {/* Form */}
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                   EMAIL:
                 </label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                  className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                   placeholder="your@email.com"
                   autoComplete="email"
                   required
@@ -85,7 +85,7 @@ export default function AdminGate({
               </div>
 
               <div>
-                <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                   PASSCODE:
                 </label>
                 <div className="relative">
@@ -93,7 +93,7 @@ export default function AdminGate({
                     type={showPasscode ? "text" : "password"}
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value)}
-                    className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 pr-12 focus:outline-none focus:border-[#a3e635] transition-colors"
+                    className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 pr-12 focus:outline-none focus:border-lime transition-colors"
                     placeholder="Enter passcode"
                     autoComplete="current-password"
                     required
@@ -101,7 +101,7 @@ export default function AdminGate({
                   <button
                     type="button"
                     onClick={() => setShowPasscode(!showPasscode)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737373] hover:text-white transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {showPasscode ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -118,7 +118,7 @@ export default function AdminGate({
 
               <button
                 type="submit"
-                className="w-full bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest py-3 hover:bg-[#bef264] transition-colors"
+                className="w-full bg-lime text-lime-foreground font-mono text-xs tracking-widest py-3 hover:bg-lime-hover transition-colors"
               >
                 AUTHENTICATE( )
               </button>
@@ -129,7 +129,7 @@ export default function AdminGate({
           <div className="mt-6 text-center">
             <Link
               href="/"
-              className="font-mono text-[10px] text-[#737373] hover:text-[#a3e635] transition-colors tracking-widest"
+              className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest"
             >
               {'<- BACK_TO_SITE( )'}
             </Link>
@@ -145,7 +145,7 @@ export default function AdminGate({
       <div className="fixed top-20 right-6 lg:right-12 z-50">
         <button
           onClick={handleLogout}
-          className="font-mono text-[10px] text-[#737373] hover:text-[#a3e635] transition-colors tracking-widest border border-[#262626] px-3 py-1.5 bg-[#0a0a0a]/90 backdrop-blur-sm"
+          className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest border border-border px-3 py-1.5 bg-background/90 backdrop-blur-sm"
         >
           LOGOUT( )
         </button>

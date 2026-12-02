@@ -2,68 +2,76 @@
 
 import { Github, Instagram, Rss, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { useI18n } from "./I18nProvider";
+import type { MessageKey } from "../../lib/i18n";
 
 interface FooterLink {
-  label: string;
+  label: MessageKey;
   href: string;
   external?: boolean;
 }
 
 interface FooterSection {
-  title: string;
+  title: MessageKey;
   links: FooterLink[];
 }
 
-const footerSections: FooterSection[] = [
-  {
-    title: ".PUBLICATION",
-    links: [
-      { label: "Articles", href: "/" },
-      { label: "Categories", href: "/#articles" },
-      { label: "About", href: "/#about" },
-    ],
-  },
-  {
-    title: ".SERVICES",
-    links: [
-      { label: "Web Development", href: "/services/web-development" },
-      { label: "Marketing", href: "/services/digital-marketing" },
-      { label: "Graphics & Design", href: "/services/logo-branding" },
-      { label: "Video & Media", href: "/services/video-editing" },
-      { label: "AI & Software", href: "/services/ai-integration" },
-    ],
-  },
-  {
-    title: ".COMPANY",
-    links: [
-      { label: "Services", href: "/services" },
-      { label: "Team", href: "/services#team" },
-      { label: "Get a Quote", href: "/services#quote" },
-      { label: "Contact", href: "/services#contact" },
-    ],
-  },
-  {
-    title: ".CONNECT",
-    links: [
-      { label: "GitHub", href: "https://github.com/Ezra5566", external: true },
-      { label: "Instagram", href: "https://instagram.com/typical_ezy", external: true },
-      { label: "RSS Feed", href: "#" },
-    ],
-  },
-];
-
-const legalLinks = ["TERMS.MD", "PRIVACY.MD"];
-
 export default function Footer() {
+  const { t } = useI18n();
+
+  const footerSections: FooterSection[] = [
+    {
+      title: "footer.publication",
+      links: [
+        { label: "footer.articles", href: "/" },
+        { label: "footer.categories", href: "/#articles" },
+        { label: "footer.about", href: "/#about" },
+      ],
+    },
+    {
+      title: "footer.servicesTitle",
+      links: [
+        { label: "footer.webDev", href: "/services/web-development" },
+        { label: "footer.marketing", href: "/services/digital-marketing" },
+        { label: "footer.design", href: "/services/logo-branding" },
+        { label: "footer.video", href: "/services/video-editing" },
+        { label: "footer.ai", href: "/services/ai-integration" },
+      ],
+    },
+    {
+      title: "footer.company",
+      links: [
+        { label: "footer.services", href: "/services" },
+        { label: "footer.team", href: "/services#team" },
+        { label: "footer.quote", href: "/services#quote" },
+        { label: "footer.contact", href: "/services#contact" },
+      ],
+    },
+    {
+      title: "footer.connect",
+      links: [
+        { label: "footer.github", href: "https://github.com/Ezra5566", external: true },
+        {
+          label: "footer.instagram",
+          href: "https://instagram.com/typical_ezy",
+          external: true,
+        },
+        { label: "footer.rss", href: "#" },
+      ],
+    },
+  ];
+
+  const legalLinks = ["TERMS.MD", "PRIVACY.MD"];
+
   return (
-    <footer className="py-16 px-6 lg:px-12 border-t border-[#262626]">
+    <footer className="py-16 px-6 lg:px-12 border-t border-border">
       <div className="max-w-[1400px] mx-auto">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {footerSections.map((section) => (
             <div key={section.title}>
-              <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-                {section.title}
+              <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+                {t(section.title)}
               </span>
               <ul className="space-y-2">
                 {section.links.map((link) => (
@@ -73,16 +81,16 @@ export default function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-xs text-[#737373] hover:text-[#a3e635] transition-colors"
+                        className="font-mono text-xs text-muted-foreground hover:text-lime transition-colors"
                       >
-                        {link.label}
+                        {t(link.label)}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="font-mono text-xs text-[#737373] hover:text-[#a3e635] transition-colors"
+                        className="font-mono text-xs text-muted-foreground hover:text-lime transition-colors"
                       >
-                        {link.label}
+                        {t(link.label)}
                       </Link>
                     )}
                   </li>
@@ -93,14 +101,14 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-[#262626] pt-8">
+        <div className="border-t border-border pt-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="flex flex-wrap gap-6">
               {legalLinks.map((link) => (
                 <a
                   key={link}
                   href="#"
-                  className="font-mono text-[10px] text-[#737373] hover:text-white transition-colors tracking-widest"
+                  className="font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors tracking-widest"
                 >
                   {link}
                 </a>
@@ -113,7 +121,7 @@ export default function Footer() {
                   href="https://github.com/Ezra5566"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] text-[#737373] hover:text-[#a3e635] transition-colors tracking-widest flex items-center gap-1"
+                  className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest flex items-center gap-1"
                 >
                   <Github size={12} />
                   GITHUB
@@ -122,17 +130,17 @@ export default function Footer() {
                   href="https://instagram.com/typical_ezy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] text-[#737373] hover:text-[#a3e635] transition-colors tracking-widest flex items-center gap-1"
+                  className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest flex items-center gap-1"
                 >
                   <Instagram size={12} />
                   INSTAGRAM
                 </a>
                 <a
                   href="#"
-                  className="font-mono text-[10px] text-[#737373] hover:text-[#a3e635] transition-colors tracking-widest flex items-center gap-1"
+                  className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest flex items-center gap-1"
                 >
                   <Rss size={12} />
-                  RSS
+                  {t("footer.rssShort")}
                 </a>
               </div>
             </div>
@@ -140,21 +148,21 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-[#262626] flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4">
             <div className="grid grid-cols-3 gap-0.5">
-              <div className="w-2 h-2 bg-[#a3e635]" />
-              <div className="w-2 h-2 bg-[#a3e635]" />
+              <div className="w-2 h-2 bg-lime" />
+              <div className="w-2 h-2 bg-lime" />
               <div className="w-2 h-2 bg-transparent" />
-              <div className="w-2 h-2 bg-[#a3e635]" />
-              <div className="w-2 h-2 bg-[#a3e635]" />
-              <div className="w-2 h-2 bg-[#a3e635]" />
+              <div className="w-2 h-2 bg-lime" />
+              <div className="w-2 h-2 bg-lime" />
+              <div className="w-2 h-2 bg-lime" />
               <div className="w-2 h-2 bg-transparent" />
-              <div className="w-2 h-2 bg-[#a3e635]" />
-              <div className="w-2 h-2 bg-[#a3e635]" />
+              <div className="w-2 h-2 bg-lime" />
+              <div className="w-2 h-2 bg-lime" />
             </div>
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest">
-              {'// © 2025 <EZRA.ODYN /> ALL RIGHTS RESERVED'}
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
+              {t("footer.rights")}
             </span>
           </div>
 
@@ -163,13 +171,13 @@ export default function Footer() {
               href="https://wa.me/254705156757?text=Hello%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[10px] text-[#25D366] hover:text-[#20bd5a] transition-colors tracking-widest flex items-center gap-1"
+              className="font-mono text-[10px] text-whatsapp hover:text-whatsapp-strong transition-colors tracking-widest flex items-center gap-1"
             >
               <MessageCircle size={12} />
-              WHATSAPP
+              {t("footer.whatsapp")}
             </a>
-            <span className="font-mono text-[10px] text-[#737373] tracking-widest">
-              {'// BUILT_FOR_BUILDERS'}
+            <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
+              {t("footer.built")}
             </span>
           </div>
         </div>
@@ -180,7 +188,7 @@ export default function Footer() {
             {[...Array(8)].map((_, i) => (
               <div
                 key={i}
-                className="w-3 h-3 bg-[#a3e635]"
+                className="w-3 h-3 bg-lime"
                 style={{ opacity: i % 2 === 0 ? 0.6 : 0.3 }}
               />
             ))}
@@ -189,7 +197,7 @@ export default function Footer() {
             {[...Array(5)].map((_, i) => (
               <div
                 key={i}
-                className="w-3 h-3 bg-[#a3e635]"
+                className="w-3 h-3 bg-lime"
                 style={{ opacity: i % 2 === 0 ? 0.6 : 0.3 }}
               />
             ))}
@@ -198,7 +206,7 @@ export default function Footer() {
             {[...Array(4)].map((_, i) => (
               <div
                 key={i}
-                className="w-3 h-3 bg-[#a3e635]"
+                className="w-3 h-3 bg-lime"
                 style={{ opacity: i % 2 === 0 ? 0.6 : 0.3 }}
               />
             ))}

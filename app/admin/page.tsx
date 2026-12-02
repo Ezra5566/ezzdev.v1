@@ -190,7 +190,7 @@ export default function AdminPage() {
 
   return (
     <AdminGate>
-    <main className="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden">
+    <main className="relative min-h-screen bg-background overflow-x-hidden">
       <Navigation />
 
       <div className="relative z-10 pt-24 pb-24 px-6 lg:px-12">
@@ -198,18 +198,18 @@ export default function AdminPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-12">
             <div>
-              <span className="font-mono text-xs text-[#737373] tracking-widest block mb-2">
+              <span className="font-mono text-xs text-muted-foreground tracking-widest block mb-2">
                 {'// ADMIN'}
               </span>
-              <h1 className="font-mono text-2xl md:text-3xl text-white">
-                <span className="text-[#a3e635]">MANAGE</span>
-                <span className="text-white"> ARTICLES</span>
+              <h1 className="font-mono text-2xl md:text-3xl text-foreground">
+                <span className="text-lime">MANAGE</span>
+                <span className="text-foreground"> ARTICLES</span>
               </h1>
             </div>
             {!isEditing && (
               <button
                 onClick={handleCreate}
-                className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-4 py-2 hover:bg-[#bef264] transition-colors flex items-center gap-2"
+                className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-4 py-2 hover:bg-lime-hover transition-colors flex items-center gap-2"
               >
                 <Plus size={14} />
                 NEW_ARTICLE( )
@@ -219,8 +219,8 @@ export default function AdminPage() {
 
           {/* Message */}
           {message && (
-            <div className="mb-6 p-4 border border-[#a3e635]/30 bg-[#a3e635]/5">
-              <span className="font-mono text-xs text-[#a3e635] tracking-widest">
+            <div className="mb-6 p-4 border border-lime/30 bg-lime/5">
+              <span className="font-mono text-xs text-lime tracking-widest">
                 {message}
               </span>
             </div>
@@ -228,14 +228,14 @@ export default function AdminPage() {
 
           {/* Editor */}
           {isEditing && (
-            <div className="mb-12 border border-[#262626] bg-[#111111] p-6 lg:p-8">
+            <div className="mb-12 border border-border bg-card p-6 lg:p-8">
               <div className="flex items-center justify-between mb-8">
-                <span className="font-mono text-xs text-[#737373] tracking-widest">
+                <span className="font-mono text-xs text-muted-foreground tracking-widest">
                   {editing ? "EDIT_ARTICLE( )" : "CREATE_ARTICLE( )"}
                 </span>
                 <button
                   onClick={handleCancel}
-                  className="text-[#737373] hover:text-white transition-colors"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -244,7 +244,7 @@ export default function AdminPage() {
               <div className="space-y-6">
                 {/* Title */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     TITLE:
                   </label>
                   <input
@@ -258,14 +258,14 @@ export default function AdminPage() {
                         slug: formData.slug || autoSlug(title),
                       });
                     }}
-                    className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                    className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                     placeholder="Article title..."
                   />
                 </div>
 
                 {/* Slug */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     SLUG:
                   </label>
                   <input
@@ -274,14 +274,14 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, slug: e.target.value })
                     }
-                    className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                    className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                     placeholder="article-slug"
                   />
                 </div>
 
                 {/* Description */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     DESCRIPTION:
                   </label>
                   <textarea
@@ -290,7 +290,7 @@ export default function AdminPage() {
                       setFormData({ ...formData, description: e.target.value })
                     }
                     rows={2}
-                    className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors resize-none"
+                    className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors resize-none"
                     placeholder="Short description..."
                   />
                 </div>
@@ -298,7 +298,7 @@ export default function AdminPage() {
                 {/* Date & Category Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                    <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                       DATE:
                     </label>
                     <input
@@ -307,11 +307,11 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, date: e.target.value })
                       }
-                      className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                      className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                    <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                       CATEGORY:
                     </label>
                     <select
@@ -319,7 +319,7 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, category: e.target.value })
                       }
-                      className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                      className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                     >
                       {CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -332,7 +332,7 @@ export default function AdminPage() {
 
                 {/* Tags */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     TAGS:
                   </label>
                   <div className="flex gap-2 mb-2">
@@ -346,12 +346,12 @@ export default function AdminPage() {
                           handleAddTag();
                         }
                       }}
-                      className="flex-1 bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-2 focus:outline-none focus:border-[#a3e635] transition-colors"
+                      className="flex-1 bg-background border border-border text-foreground font-mono text-sm px-4 py-2 focus:outline-none focus:border-lime transition-colors"
                       placeholder="Add tag..."
                     />
                     <button
                       onClick={handleAddTag}
-                      className="bg-[#262626] text-white font-mono text-xs px-4 py-2 hover:bg-[#404040] transition-colors"
+                      className="bg-border text-foreground font-mono text-xs px-4 py-2 hover:bg-border-strong transition-colors"
                     >
                       ADD
                     </button>
@@ -360,12 +360,12 @@ export default function AdminPage() {
                     {formData.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[10px] text-[#737373] px-2 py-1 border border-[#262626] flex items-center gap-2"
+                        className="font-mono text-[10px] text-muted-foreground px-2 py-1 border border-border flex items-center gap-2"
                       >
                         {tag}
                         <button
                           onClick={() => handleRemoveTag(tag)}
-                          className="text-[#737373] hover:text-[#a3e635]"
+                          className="text-muted-foreground hover:text-lime"
                         >
                           <X size={10} />
                         </button>
@@ -376,7 +376,7 @@ export default function AdminPage() {
 
                 {/* Cover Figure / Image */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     COVER (HAIRLINE FIGURE OR IMAGE PATH):
                   </label>
                   <input
@@ -389,7 +389,7 @@ export default function AdminPage() {
                       })
                     }
                     list="hairline-figure-options"
-                    className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                    className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                     placeholder="/hairline/hairline-wells.html"
                   />
                   <datalist id="hairline-figure-options">
@@ -397,21 +397,21 @@ export default function AdminPage() {
                       <option key={n} value={`/hairline/hairline-${n}.html`} />
                     ))}
                   </datalist>
-                  <p className="font-mono text-[10px] text-[#737373] mt-2">
+                  <p className="font-mono text-[10px] text-muted-foreground mt-2">
                     {'// .html paths render as interactive figures; images render as covers; empty = none'}
                   </p>
                 </div>
 
                 {/* Premium Toggle */}
-                <div className="flex items-center gap-4 p-4 border border-[#262626]">
+                <div className="flex items-center gap-4 p-4 border border-border">
                   <button
                     onClick={() =>
                       setFormData({ ...formData, isPremium: !formData.isPremium })
                     }
                     className={`flex items-center gap-2 font-mono text-xs tracking-widest transition-colors ${
                       formData.isPremium
-                        ? "text-[#a3e635]"
-                        : "text-[#737373]"
+                        ? "text-lime"
+                        : "text-muted-foreground"
                     }`}
                   >
                     {formData.isPremium ? (
@@ -423,7 +423,7 @@ export default function AdminPage() {
                   </button>
                   {formData.isPremium && (
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         PRICE: $
                       </span>
                       <input
@@ -435,7 +435,7 @@ export default function AdminPage() {
                             price: parseInt(e.target.value) || undefined,
                           })
                         }
-                        className="w-20 bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-3 py-1 focus:outline-none focus:border-[#a3e635] transition-colors"
+                        className="w-20 bg-background border border-border text-foreground font-mono text-sm px-3 py-1 focus:outline-none focus:border-lime transition-colors"
                         placeholder="0"
                         min={0}
                       />
@@ -445,7 +445,7 @@ export default function AdminPage() {
 
                 {/* Status */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     STATUS:
                   </label>
                   <div className="flex gap-4">
@@ -457,8 +457,8 @@ export default function AdminPage() {
                         }
                         className={`font-mono text-xs tracking-widest px-4 py-2 border transition-all ${
                           formData.status === status
-                            ? "bg-[#a3e635]/10 border-[#a3e635] text-[#a3e635]"
-                            : "border-[#262626] text-[#737373] hover:text-white"
+                            ? "bg-lime/10 border-lime text-lime"
+                            : "border-border text-muted-foreground hover:text-foreground"
                         }`}
                       >
                         {status.toUpperCase()}
@@ -469,7 +469,7 @@ export default function AdminPage() {
 
                 {/* Content (Markdown) */}
                 <div>
-                  <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                  <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                     CONTENT (MARKDOWN):
                   </label>
                   <textarea
@@ -478,7 +478,7 @@ export default function AdminPage() {
                       setFormData({ ...formData, content: e.target.value })
                     }
                     rows={20}
-                    className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors resize-y leading-relaxed"
+                    className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors resize-y leading-relaxed"
                     placeholder="Write your article in Markdown..."
                   />
                 </div>
@@ -486,7 +486,7 @@ export default function AdminPage() {
                 {/* Premium Content */}
                 {formData.isPremium && (
                   <div>
-                    <label className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
+                    <label className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
                       PREMIUM_CONTENT (MARKDOWN):
                     </label>
                     <textarea
@@ -498,32 +498,32 @@ export default function AdminPage() {
                         })
                       }
                       rows={15}
-                      className="w-full bg-[#0a0a0a] border border-[#a3e635]/20 text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors resize-y leading-relaxed"
+                      className="w-full bg-background border border-lime/20 text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors resize-y leading-relaxed"
                       placeholder="Premium content (locked behind paywall)..."
                     />
                   </div>
                 )}
 
                 {/* Actions */}
-                <div className="flex gap-4 pt-4 border-t border-[#262626]">
+                <div className="flex gap-4 pt-4 border-t border-border">
                   <button
                     onClick={handleSave}
                     disabled={saving}
-                    className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-colors flex items-center gap-2 disabled:opacity-50"
+                    className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-colors flex items-center gap-2 disabled:opacity-50"
                   >
                     <Save size={14} />
                     {saving ? "SAVING..." : "SAVE( )"}
                   </button>
                   <button
                     onClick={handleCancel}
-                    className="border border-[#262626] text-[#737373] font-mono text-xs tracking-widest px-6 py-3 hover:text-white hover:border-[#404040] transition-colors"
+                    className="border border-border text-muted-foreground font-mono text-xs tracking-widest px-6 py-3 hover:text-foreground hover:border-border-strong transition-colors"
                   >
                     CANCEL( )
                   </button>
                   {editing && (
                     <Link
                       href={`/${editing.slug}`}
-                      className="border border-[#262626] text-[#737373] font-mono text-xs tracking-widest px-6 py-3 hover:text-[#a3e635] hover:border-[#a3e635]/30 transition-colors flex items-center gap-2"
+                      className="border border-border text-muted-foreground font-mono text-xs tracking-widest px-6 py-3 hover:text-lime hover:border-lime/30 transition-colors flex items-center gap-2"
                     >
                       <Eye size={14} />
                       PREVIEW( )
@@ -539,52 +539,52 @@ export default function AdminPage() {
             <div>
               {loading ? (
                 <div className="text-center py-16">
-                  <span className="font-mono text-xs text-[#737373] tracking-widest animate-pulse">
+                  <span className="font-mono text-xs text-muted-foreground tracking-widest animate-pulse">
                     LOADING( )...
                   </span>
                 </div>
               ) : articles.length === 0 ? (
-                <div className="text-center py-16 border border-[#262626]">
-                  <span className="font-mono text-xs text-[#737373] tracking-widest">
+                <div className="text-center py-16 border border-border">
+                  <span className="font-mono text-xs text-muted-foreground tracking-widest">
                     NO_ARTICLES_YET( )
                   </span>
                 </div>
               ) : (
-                <div className="space-y-px bg-[#262626]">
+                <div className="space-y-px bg-border">
                   {articles.map((article) => (
                     <div
                       key={article.id}
-                      className="bg-[#111111] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="bg-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-2">
                           <span
                             className={`font-mono text-[10px] tracking-widest px-2 py-0.5 ${
                               article.status === "published"
-                                ? "text-[#a3e635] bg-[#a3e635]/10"
-                                : "text-[#737373] bg-[#262626]"
+                                ? "text-lime bg-lime/10"
+                                : "text-muted-foreground bg-border"
                             }`}
                           >
                             {article.status.toUpperCase()}
                           </span>
-                          <span className="font-mono text-[10px] text-[#737373]">
+                          <span className="font-mono text-[10px] text-muted-foreground">
                             {article.category}
                           </span>
                           {article.isPremium && (
-                            <span className="font-mono text-[10px] text-[#a3e635] flex items-center gap-1">
+                            <span className="font-mono text-[10px] text-lime flex items-center gap-1">
                               <Lock size={10} />
                               ${article.price || 0}
                             </span>
                           )}
                         </div>
-                        <h3 className="font-mono text-sm text-white truncate">
+                        <h3 className="font-mono text-sm text-foreground truncate">
                           {article.title}
                         </h3>
                         <div className="flex items-center gap-4 mt-1">
-                          <span className="font-mono text-[10px] text-[#737373]">
+                          <span className="font-mono text-[10px] text-muted-foreground">
                             {article.date}
                           </span>
-                          <span className="font-mono text-[10px] text-[#737373]">
+                          <span className="font-mono text-[10px] text-muted-foreground">
                             {article.readingTime}
                           </span>
                         </div>
@@ -593,19 +593,19 @@ export default function AdminPage() {
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/${article.slug}`}
-                          className="text-[#737373] hover:text-[#a3e635] transition-colors p-2"
+                          className="text-muted-foreground hover:text-lime transition-colors p-2"
                         >
                           <Eye size={16} />
                         </Link>
                         <button
                           onClick={() => handleEdit(article)}
-                          className="text-[#737373] hover:text-white transition-colors p-2"
+                          className="text-muted-foreground hover:text-foreground transition-colors p-2"
                         >
                           <Edit3 size={16} />
                         </button>
                         <button
                           onClick={() => handleDelete(article.id)}
-                          className="text-[#737373] hover:text-red-400 transition-colors p-2"
+                          className="text-muted-foreground hover:text-red-400 transition-colors p-2"
                         >
                           <Trash2 size={16} />
                         </button>

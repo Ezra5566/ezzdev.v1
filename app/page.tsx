@@ -33,7 +33,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden">
+    <main className="relative min-h-screen bg-background overflow-x-hidden">
       {/* Custom Cursor */}
       <CustomCursor />
 
@@ -52,16 +52,7 @@ export default function Home() {
       </div>
 
       {/* Global Grid Background */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(163, 230, 53, 0.02) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(163, 230, 53, 0.02) 1px, transparent 1px)
-          `,
-          backgroundSize: "50px 50px",
-        }}
-      />
+      <div className="fixed inset-0 pointer-events-none z-0 grid-overlay" />
     </main>
   );
 }

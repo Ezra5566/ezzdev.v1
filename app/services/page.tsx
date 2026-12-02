@@ -26,6 +26,9 @@ import {
   services,
   teamMembers,
 } from "../../data/services";
+import { useI18n } from "../components/I18nProvider";
+import { translateLabel } from "../../lib/i18n";
+import { localizeService } from "../../data/services.i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -146,6 +149,7 @@ const featureOptions: Record<string, string[]> = {
 };
 
 export default function ServicesPage() {
+  const { t, locale } = useI18n();
   const heroRef = useRef<HTMLDivElement>(null);
   const [quoteStep, setQuoteStep] = useState(0);
   const [quoteData, setQuoteData] = useState({
@@ -273,7 +277,7 @@ export default function ServicesPage() {
   return (
     <main
       ref={heroRef}
-      className="relative min-h-screen bg-[#0a0a0a] overflow-x-hidden"
+      className="relative min-h-screen bg-background overflow-x-hidden"
     >
       <CustomCursor />
       <Navigation />
@@ -283,33 +287,31 @@ export default function ServicesPage() {
         <section className="pt-32 pb-20 px-6 lg:px-12">
           <div className="max-w-[1400px] mx-auto">
             <div className="mb-8">
-              <span className="font-mono text-xs text-[#737373] tracking-widest">
-                {'// TECH & CREATIVE SERVICES'}
+              <span className="font-mono text-xs text-muted-foreground tracking-widest">
+                {t("services.label")}
               </span>
             </div>
             <h1 className="services-hero-title font-mono text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-8">
-              <span className="text-white">BUILD.</span>{" "}
-              <span className="text-[#a3e635]">GROW.</span>{" "}
-              <span className="text-white">CREATE.</span>
+              <span className="text-foreground">{t("services.b1")}</span>{" "}
+              <span className="text-lime">{t("services.b2")}</span>{" "}
+              <span className="text-foreground">{t("services.b3")}</span>
             </h1>
-            <p className="services-hero-sub max-w-2xl text-sm md:text-base text-[#737373] leading-relaxed font-light mb-12">
-              From websites to AI, marketing to motion graphics — we handle
-              the technology and creative work so you can focus on your
-              business. Based in Kenya, serving clients everywhere.
+            <p className="services-hero-sub max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed font-light mb-12">
+              {t("services.subtitle")}
             </p>
             <div className="flex flex-wrap gap-4">
               <a
                 href="#quote"
-                className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-all duration-300 flex items-center gap-2"
+                className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-all duration-300 flex items-center gap-2"
               >
-                GET_A_QUOTE( )
+                {t("services.quoteCta")}
                 <ArrowRight size={14} />
               </a>
               <a
                 href="#categories"
-                className="border border-[#262626] text-[#737373] font-mono text-xs tracking-widest px-6 py-3 hover:text-white hover:border-[#404040] transition-colors"
+                className="border border-border text-muted-foreground font-mono text-xs tracking-widest px-6 py-3 hover:text-foreground hover:border-border-strong transition-colors"
               >
-                EXPLORE_SERVICES( )
+                {t("services.exploreCta")}
               </a>
             </div>
           </div>
@@ -318,19 +320,19 @@ export default function ServicesPage() {
         {/* ═══════════════ CATEGORIES ═══════════════ */}
         <section
           id="categories"
-          className="py-24 px-6 lg:px-12 border-t border-[#262626]"
+          className="py-24 px-6 lg:px-12 border-t border-border"
         >
           <div className="max-w-[1400px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
               <div className="lg:col-span-3">
-                <span className="font-mono text-xs text-[#737373] tracking-widest">
-                  {'// SERVICES'}
+                <span className="font-mono text-xs text-muted-foreground tracking-widest">
+                  {t("services.sectionLabel")}
                 </span>
               </div>
               <div className="lg:col-span-9">
-                <h2 className="font-mono text-2xl md:text-3xl text-white">
-                  <span className="text-[#a3e635]">EXPORT</span>
-                  <span className="text-white"> { "{ " }SERVICES{ " }" }</span>
+                <h2 className="font-mono text-2xl md:text-3xl text-foreground">
+                  <span className="text-lime">EXPORT</span>
+                  <span className="text-foreground"> { "{ " }{t("services.word")}{ " }" }</span>
                 </h2>
               </div>
             </div>
@@ -339,7 +341,7 @@ export default function ServicesPage() {
               {serviceCategories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="category-card group border border-[#262626] bg-[#111111] p-8 hover:border-[color:var(--cat-color)]/30 transition-all duration-300 relative overflow-hidden"
+                  className="category-card group border border-border bg-card p-8 hover:border-[color:var(--cat-color)] transition-all duration-300 relative overflow-hidden"
                   style={{ ["--cat-color" as string]: cat.color }}
                 >
                   {/* Background glow */}
@@ -352,7 +354,7 @@ export default function ServicesPage() {
                     <div
                       className="w-12 h-12 border flex items-center justify-center mb-6 transition-colors duration-300"
                       style={{
-                        borderColor: `${cat.color}33`,
+                        borderColor: `color-mix(in srgb, ${cat.color} 20%, transparent)`,
                         color: cat.color,
                       }}
                     >
@@ -363,13 +365,13 @@ export default function ServicesPage() {
                       className="font-mono text-xl font-bold mb-2 transition-colors"
                       style={{ color: cat.color }}
                     >
-                      {cat.name}
+                      {translateLabel(locale, cat.name)}
                     </h3>
-                    <p className="font-mono text-[10px] text-[#737373] tracking-widest mb-4">
-                      {cat.tagline}
+                    <p className="font-mono text-[10px] text-muted-foreground tracking-widest mb-4">
+                      {translateLabel(locale, cat.tagline)}
                     </p>
-                    <p className="text-sm text-[#737373] leading-relaxed font-light mb-6">
-                      {cat.description}
+                    <p className="text-sm text-muted-foreground leading-relaxed font-light mb-6">
+                      {translateLabel(locale, cat.description)}
                     </p>
 
                     {/* Services in this category */}
@@ -380,9 +382,11 @@ export default function ServicesPage() {
                           <Link
                             key={svc.slug}
                             href={`/services/${svc.slug}`}
-                            className="flex items-center justify-between text-xs text-[#a3a3a3] hover:text-white transition-colors group/link"
+                            className="flex items-center justify-between text-xs text-foreground-soft hover:text-foreground transition-colors group/link"
                           >
-                            <span className="font-light">{svc.title}</span>
+                            <span className="font-light">
+                              {localizeService(svc, locale).title}
+                            </span>
                             <ChevronRight
                               size={12}
                               className="opacity-0 group-hover/link:opacity-100 transition-opacity"
@@ -397,7 +401,7 @@ export default function ServicesPage() {
                       className="font-mono text-[10px] tracking-widest flex items-center gap-2 transition-colors"
                       style={{ color: cat.color }}
                     >
-                      EXPLORE( ) <ArrowRight size={12} />
+                      {t("services.exploreLink")} <ArrowRight size={12} />
                     </Link>
                   </div>
                 </div>
@@ -407,27 +411,26 @@ export default function ServicesPage() {
         </section>
 
         {/* ═══════════════ WEB DEV PRICING ═══════════════ */}
-        <section className="py-24 px-6 lg:px-12 border-t border-[#262626]">
+        <section className="py-24 px-6 lg:px-12 border-t border-border">
           <div className="max-w-[1400px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
               <div className="lg:col-span-3">
-                <span className="font-mono text-xs text-[#737373] tracking-widest">
-                  {'// PRICING'}
+                <span className="font-mono text-xs text-muted-foreground tracking-widest">
+                  {t("services.pricingLabel")}
                 </span>
               </div>
               <div className="lg:col-span-9">
-                <h2 className="font-mono text-2xl md:text-3xl text-white mb-4">
-                  <span className="text-[#a3e635]">CONST</span>
-                  <span className="text-white"> WEB_DEV{ "{"} </span>
+                <h2 className="font-mono text-2xl md:text-3xl text-foreground mb-4">
+                  <span className="text-lime">{t("services.pricingPrefix")}</span>
+                  <span className="text-foreground"> {t("services.pricingWord")}{ "{"} </span>
                 </h2>
-                <p className="text-sm text-[#737373] font-light max-w-xl">
-                  Pricing depends on project complexity. Select your level
-                  and request a custom quote.
+                <p className="text-sm text-muted-foreground font-light max-w-xl">
+                  {t("services.pricingNote")}
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#262626]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
               {[
                 {
                   tier: "STARTER",
@@ -438,7 +441,7 @@ export default function ServicesPage() {
                     "Landing page",
                     "Basic company site",
                   ],
-                  color: "#a3e635",
+                  color: "var(--cat-build)",
                 },
                 {
                   tier: "BUSINESS",
@@ -449,7 +452,7 @@ export default function ServicesPage() {
                     "Forms & CMS",
                     "Advanced design",
                   ],
-                  color: "#60a5fa",
+                  color: "var(--cat-grow)",
                 },
                 {
                   tier: "ADVANCED",
@@ -460,7 +463,7 @@ export default function ServicesPage() {
                     "Membership systems",
                     "Custom databases",
                   ],
-                  color: "#fbbf24",
+                  color: "var(--cat-technology)",
                 },
                 {
                   tier: "CUSTOM",
@@ -471,30 +474,30 @@ export default function ServicesPage() {
                     "AI-powered apps",
                     "Complex platforms",
                   ],
-                  color: "#f472b6",
+                  color: "var(--cat-create)",
                 },
               ].map((tier) => (
                 <div
                   key={tier.tier}
-                  className="bg-[#0a0a0a] p-8 hover:bg-[#111111] transition-colors group"
+                  className="bg-background p-8 hover:bg-card transition-colors group"
                 >
                   <div
                     className="font-mono text-2xl font-bold mb-2"
                     style={{ color: tier.color }}
                   >
-                    {tier.tier}
+                    {translateLabel(locale, tier.tier)}
                   </div>
-                  <p className="text-xs text-[#737373] font-light mb-6">
-                    {tier.desc}
+                  <p className="text-xs text-muted-foreground font-light mb-6">
+                    {translateLabel(locale, tier.desc)}
                   </p>
                   <ul className="space-y-2 mb-8">
                     {tier.examples.map((ex) => (
                       <li
                         key={ex}
-                        className="flex items-center gap-2 text-xs text-[#a3a3a3]"
+                        className="flex items-center gap-2 text-xs text-foreground-soft"
                       >
                         <Check size={12} style={{ color: tier.color }} />
-                        <span className="font-light">{ex}</span>
+                        <span className="font-light">{translateLabel(locale, ex)}</span>
                       </li>
                     ))}
                   </ul>
@@ -503,14 +506,14 @@ export default function ServicesPage() {
                     className="font-mono text-[10px] tracking-widest flex items-center gap-2 transition-colors"
                     style={{ color: tier.color }}
                   >
-                    GET_QUOTE( ) <ArrowRight size={12} />
+                    {t("services.quoteLink")} <ArrowRight size={12} />
                   </a>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 font-mono text-xs text-[#737373] tracking-widest">
-              {'} // Pricing is project-based. Request a quote for exact pricing.'}
+            <div className="mt-4 font-mono text-xs text-muted-foreground tracking-widest">
+              {t("services.pricingFootnote")}
             </div>
           </div>
         </section>
@@ -518,26 +521,25 @@ export default function ServicesPage() {
         {/* ═══════════════ INTERACTIVE QUOTE ═══════════════ */}
         <section
           id="quote"
-          className="py-24 px-6 lg:px-12 border-t border-[#262626]"
+          className="py-24 px-6 lg:px-12 border-t border-border"
         >
           <div className="max-w-[800px] mx-auto">
             <div className="mb-12">
-              <span className="font-mono text-xs text-[#737373] tracking-widest">
-                {'// INTERACTIVE_QUOTE'}
+              <span className="font-mono text-xs text-muted-foreground tracking-widest">
+                {t("services.quoteLabel")}
               </span>
             </div>
 
             {quoteSubmitted ? (
-              <div className="border border-[#a3e635]/30 bg-[#111111] p-12 text-center">
-                <div className="w-16 h-16 border border-[#a3e635] flex items-center justify-center mx-auto mb-6">
-                  <Check size={24} className="text-[#a3e635]" />
+              <div className="border border-lime/30 bg-card p-12 text-center">
+                <div className="w-16 h-16 border border-lime flex items-center justify-center mx-auto mb-6">
+                  <Check size={24} className="text-lime" />
                 </div>
-                <h3 className="font-mono text-xl text-white mb-4">
-                  Quote Request Received
+                <h3 className="font-mono text-xl text-foreground mb-4">
+                  {t("services.received")}
                 </h3>
-                <p className="text-sm text-[#737373] font-light mb-6">
-                  We&apos;ll review your project details and get back to you
-                  within 24 hours.
+                <p className="text-sm text-muted-foreground font-light mb-6">
+                  {t("services.receivedBody")}
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <a
@@ -547,10 +549,10 @@ export default function ServicesPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#25D366] text-white font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#20bd5a] transition-colors flex items-center gap-2"
+                    className="bg-whatsapp text-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-whatsapp-strong transition-colors flex items-center gap-2"
                   >
                     <MessageCircle size={14} />
-                    WHATSAPP_US( )
+                    {t("services.quoteWhatsApp")}
                   </a>
                   <button
                     onClick={() => {
@@ -568,14 +570,14 @@ export default function ServicesPage() {
                         contactMethod: "whatsapp",
                       });
                     }}
-                    className="border border-[#262626] text-[#737373] font-mono text-xs tracking-widest px-6 py-3 hover:text-white hover:border-[#404040] transition-colors"
+                    className="border border-border text-muted-foreground font-mono text-xs tracking-widest px-6 py-3 hover:text-foreground hover:border-border-strong transition-colors"
                   >
-                    NEW_QUOTE( )
+                    {t("services.newQuote")}
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="border border-[#262626] bg-[#111111] p-8 lg:p-12">
+              <div className="border border-border bg-card p-8 lg:p-12">
                 {/* Progress */}
                 <div className="flex items-center gap-2 mb-8">
                   {[0, 1, 2, 3, 4].map((step) => (
@@ -583,35 +585,35 @@ export default function ServicesPage() {
                       key={step}
                       className={`h-1 flex-1 transition-colors duration-300 ${
                         step <= quoteStep
-                          ? "bg-[#a3e635]"
-                          : "bg-[#262626]"
+                          ? "bg-lime"
+                          : "bg-border"
                       }`}
                     />
                   ))}
                 </div>
 
-                <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
-                  STEP {quoteStep + 1} OF 5
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
+                  {t("services.quoteStep", { n: quoteStep + 1 })}
                 </span>
 
                 {/* Step 0: Service */}
                 {quoteStep === 0 && (
                   <div>
-                    <h3 className="font-mono text-lg text-white mb-6">
-                      {quoteSteps[0].question}
+                    <h3 className="font-mono text-lg text-foreground mb-6">
+                      {t("services.qService")}
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {quoteSteps[0].options.map((opt) => (
                         <button
                           key={opt}
                           onClick={() => handleQuoteSelect(opt)}
-                          className={`p-4 border text-left font-mono text-xs tracking-wider transition-all duration-200 hover:border-[#a3e635]/50 hover:bg-[#a3e635]/5 ${
+                          className={`p-4 border text-left font-mono text-xs tracking-wider transition-all duration-200 hover:border-lime/50 hover:bg-lime/5 ${
                             quoteData.service === opt
-                              ? "border-[#a3e635] bg-[#a3e635]/10 text-[#a3e635]"
-                              : "border-[#262626] text-[#737373]"
+                              ? "border-lime bg-lime/10 text-lime"
+                              : "border-border text-muted-foreground"
                           }`}
                         >
-                          {opt}
+                          {translateLabel(locale, opt)}
                         </button>
                       ))}
                     </div>
@@ -621,27 +623,27 @@ export default function ServicesPage() {
                 {/* Step 1: Complexity */}
                 {quoteStep === 1 && (
                   <div>
-                    <h3 className="font-mono text-lg text-white mb-6">
-                      {quoteSteps[1].question}
+                    <h3 className="font-mono text-lg text-foreground mb-6">
+                      {t("services.qComplexity")}
                     </h3>
                     <div className="grid grid-cols-2 gap-3">
                       {quoteSteps[1].options.map((opt) => (
                         <button
                           key={opt}
                           onClick={() => handleQuoteSelect(opt)}
-                          className={`p-4 border text-left font-mono text-xs tracking-wider transition-all duration-200 hover:border-[#a3e635]/50 hover:bg-[#a3e635]/5 ${
+                          className={`p-4 border text-left font-mono text-xs tracking-wider transition-all duration-200 hover:border-lime/50 hover:bg-lime/5 ${
                             quoteData.complexity === opt
-                              ? "border-[#a3e635] bg-[#a3e635]/10 text-[#a3e635]"
-                              : "border-[#262626] text-[#737373]"
+                              ? "border-lime bg-lime/10 text-lime"
+                              : "border-border text-muted-foreground"
                           }`}
                         >
-                          {opt}
+                          {translateLabel(locale, opt)}
                         </button>
                       ))}
                     </div>
                     <button
                       onClick={() => setQuoteStep(0)}
-                      className="mt-4 font-mono text-[10px] text-[#737373] hover:text-white transition-colors"
+                      className="mt-4 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
                     >
                       &lt; BACK( )
                     </button>
@@ -651,11 +653,11 @@ export default function ServicesPage() {
                 {/* Step 2: Features */}
                 {quoteStep === 2 && (
                   <div>
-                    <h3 className="font-mono text-lg text-white mb-2">
-                      What features do you need?
+                    <h3 className="font-mono text-lg text-foreground mb-2">
+                      {t("services.qFeatures")}
                     </h3>
-                    <p className="font-mono text-[10px] text-[#737373] tracking-widest mb-6">
-                      SELECT ALL THAT APPLY
+                    <p className="font-mono text-[10px] text-muted-foreground tracking-widest mb-6">
+                      {t("services.selectAll")}
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
                       {(featureOptions[quoteData.service] || featureOptions["Other"]).map(
@@ -665,11 +667,11 @@ export default function ServicesPage() {
                             onClick={() => handleFeatureToggle(feat)}
                             className={`p-3 border text-left font-mono text-[10px] tracking-wider transition-all duration-200 ${
                               quoteData.features.includes(feat)
-                                ? "border-[#a3e635] bg-[#a3e635]/10 text-[#a3e635]"
-                                : "border-[#262626] text-[#737373] hover:border-[#404040]"
+                                ? "border-lime bg-lime/10 text-lime"
+                                : "border-border text-muted-foreground hover:border-border-strong"
                             }`}
                           >
-                            {feat}
+                            {translateLabel(locale, feat)}
                           </button>
                         )
                       )}
@@ -677,15 +679,15 @@ export default function ServicesPage() {
                     <div className="flex gap-4">
                       <button
                         onClick={() => setQuoteStep(3)}
-                        className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-colors flex items-center gap-2"
+                        className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-colors flex items-center gap-2"
                       >
-                        NEXT( ) <ArrowRight size={14} />
+                        {t("services.next")} <ArrowRight size={14} />
                       </button>
                       <button
                         onClick={() => setQuoteStep(1)}
-                        className="font-mono text-[10px] text-[#737373] hover:text-white transition-colors"
+                        className="font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
                       >
-                        &lt; BACK( )
+                        {t("services.back")}
                       </button>
                     </div>
                   </div>
@@ -694,8 +696,8 @@ export default function ServicesPage() {
                 {/* Step 3: Description */}
                 {quoteStep === 3 && (
                   <div>
-                    <h3 className="font-mono text-lg text-white mb-6">
-                      Tell us about your project
+                    <h3 className="font-mono text-lg text-foreground mb-6">
+                      {t("services.qDesc")}
                     </h3>
                     <textarea
                       value={quoteData.description}
@@ -706,21 +708,21 @@ export default function ServicesPage() {
                         })
                       }
                       rows={6}
-                      className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors resize-none leading-relaxed mb-6"
-                      placeholder="Describe your project, goals, timeline, budget range..."
+                      className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors resize-none leading-relaxed mb-6"
+                      placeholder={t("services.descPlaceholder")}
                     />
                     <div className="flex gap-4">
                       <button
                         onClick={() => setQuoteStep(4)}
-                        className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-colors flex items-center gap-2"
+                        className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-colors flex items-center gap-2"
                       >
-                        NEXT( ) <ArrowRight size={14} />
+                        {t("services.next")} <ArrowRight size={14} />
                       </button>
                       <button
                         onClick={() => setQuoteStep(2)}
-                        className="font-mono text-[10px] text-[#737373] hover:text-white transition-colors"
+                        className="font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
                       >
-                        &lt; BACK( )
+                        {t("services.back")}
                       </button>
                     </div>
                   </div>
@@ -729,8 +731,8 @@ export default function ServicesPage() {
                 {/* Step 4: Contact Details */}
                 {quoteStep === 4 && (
                   <div>
-                    <h3 className="font-mono text-lg text-white mb-6">
-                      How can we reach you?
+                    <h3 className="font-mono text-lg text-foreground mb-6">
+                      {t("services.qContact")}
                     </h3>
                     <div className="space-y-4 mb-6">
                       <input
@@ -739,8 +741,8 @@ export default function ServicesPage() {
                         onChange={(e) =>
                           setQuoteData({ ...quoteData, name: e.target.value })
                         }
-                        className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="Your name"
+                        className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.name")}
                       />
                       <input
                         type="email"
@@ -748,8 +750,8 @@ export default function ServicesPage() {
                         onChange={(e) =>
                           setQuoteData({ ...quoteData, email: e.target.value })
                         }
-                        className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="Email"
+                        className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.email")}
                       />
                       <input
                         type="tel"
@@ -757,8 +759,8 @@ export default function ServicesPage() {
                         onChange={(e) =>
                           setQuoteData({ ...quoteData, phone: e.target.value })
                         }
-                        className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="Phone"
+                        className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.phone")}
                       />
                       <input
                         type="tel"
@@ -769,14 +771,14 @@ export default function ServicesPage() {
                             whatsapp: e.target.value,
                           })
                         }
-                        className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="WhatsApp number (optional)"
+                        className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.whatsappField")}
                       />
 
                       {/* Preferred contact method */}
                       <div>
-                        <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
-                          PREFERRED CONTACT:
+                        <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
+                          {t("services.preferred")}
                         </span>
                         <div className="flex gap-3">
                           {["whatsapp", "email", "phone"].map((m) => (
@@ -790,11 +792,11 @@ export default function ServicesPage() {
                               }
                               className={`font-mono text-[10px] tracking-widest px-4 py-2 border transition-all ${
                                 quoteData.contactMethod === m
-                                  ? "bg-[#a3e635]/10 border-[#a3e635] text-[#a3e635]"
-                                  : "border-[#262626] text-[#737373] hover:text-white"
+                                  ? "bg-lime/10 border-lime text-lime"
+                                  : "border-border text-muted-foreground hover:text-foreground"
                               }`}
                             >
-                              {m.toUpperCase()}
+                              {translateLabel(locale, m).toUpperCase()}
                             </button>
                           ))}
                         </div>
@@ -804,16 +806,16 @@ export default function ServicesPage() {
                     <div className="flex gap-4">
                       <button
                         onClick={handleQuoteSubmit}
-                        className="bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-colors flex items-center gap-2"
+                        className="bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-colors flex items-center gap-2"
                       >
                         <Send size={14} />
-                        SUBMIT_QUOTE( )
+                        {t("services.submit")}
                       </button>
                       <button
                         onClick={() => setQuoteStep(3)}
-                        className="font-mono text-[10px] text-[#737373] hover:text-white transition-colors"
+                        className="font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
                       >
-                        &lt; BACK( )
+                        {t("services.back")}
                       </button>
                     </div>
                   </div>
@@ -826,19 +828,19 @@ export default function ServicesPage() {
         {/* ═══════════════ TEAM ═══════════════ */}
         <section
           id="team"
-          className="py-24 px-6 lg:px-12 border-t border-[#262626]"
+          className="py-24 px-6 lg:px-12 border-t border-border"
         >
           <div className="max-w-[1400px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
               <div className="lg:col-span-3">
-                <span className="font-mono text-xs text-[#737373] tracking-widest">
-                  {'// TEAM'}
+                <span className="font-mono text-xs text-muted-foreground tracking-widest">
+                  {t("services.teamLabel")}
                 </span>
               </div>
               <div className="lg:col-span-9">
-                <h2 className="font-mono text-2xl md:text-3xl text-white">
-                  <span className="text-[#a3e635]">WHO</span>
-                  <span className="text-white"> WE ARE</span>
+                <h2 className="font-mono text-2xl md:text-3xl text-foreground">
+                  <span className="text-lime">{t("services.teamPrefix")}</span>
+                  <span className="text-foreground">{t("services.teamWord")}</span>
                 </h2>
               </div>
             </div>
@@ -847,32 +849,32 @@ export default function ServicesPage() {
               {teamMembers.map((member) => (
                 <div
                   key={member.name}
-                  className="team-card border border-[#262626] bg-[#111111] p-8 hover:border-[#a3e635]/20 transition-all duration-300"
+                  className="team-card border border-border bg-card p-8 hover:border-lime/20 transition-all duration-300"
                 >
                   <div className="flex items-start gap-6">
-                    <div className="w-16 h-16 border border-[#262626] flex items-center justify-center flex-shrink-0">
-                      <span className="font-mono text-lg text-[#a3e635]">
+                    <div className="w-16 h-16 border border-border flex items-center justify-center flex-shrink-0">
+                      <span className="font-mono text-lg text-lime">
                         {member.initials}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-mono text-sm text-white mb-1">
+                      <h3 className="font-mono text-sm text-foreground mb-1">
                         {member.name}
                       </h3>
-                      <p className="font-mono text-[10px] text-[#a3e635] tracking-widest mb-3">
-                        {member.role}
+                      <p className="font-mono text-[10px] text-lime tracking-widest mb-3">
+                        {translateLabel(locale, member.role)}
                       </p>
-                      <p className="text-xs text-[#737373] font-light leading-relaxed">
-                        {member.description}
+                      <p className="text-xs text-muted-foreground font-light leading-relaxed">
+                        {translateLabel(locale, member.description)}
                       </p>
                       {member.link && (
                         <a
                           href={member.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono text-[10px] text-[#a3e635] hover:text-[#bef264] tracking-widest mt-3 inline-flex items-center gap-1 transition-colors"
+                          className="font-mono text-[10px] text-lime hover:text-lime-hover tracking-widest mt-3 inline-flex items-center gap-1 transition-colors"
                         >
-                          {member.linkLabel || 'Learn more'} →
+                          {translateLabel(locale, member.linkLabel ?? "Learn more")} →
                         </a>
                       )}
                     </div>
@@ -886,23 +888,22 @@ export default function ServicesPage() {
         {/* ═══════════════ CONTACT ═══════════════ */}
         <section
           id="contact"
-          className="py-24 px-6 lg:px-12 border-t border-[#262626]"
+          className="py-24 px-6 lg:px-12 border-t border-border"
         >
           <div className="max-w-[1400px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
               <div className="lg:col-span-3">
-                <span className="font-mono text-xs text-[#737373] tracking-widest">
-                  {'// CONTACT'}
+                <span className="font-mono text-xs text-muted-foreground tracking-widest">
+                  {t("services.contactLabel")}
                 </span>
               </div>
               <div className="lg:col-span-9">
-                <h2 className="font-mono text-2xl md:text-3xl text-white mb-4">
-                  <span className="text-[#a3e635]">START</span>
-                  <span className="text-white"> A PROJECT</span>
+                <h2 className="font-mono text-2xl md:text-3xl text-foreground mb-4">
+                  <span className="text-lime">{t("services.contactPrefix")}</span>
+                  <span className="text-foreground">{t("services.contactWord")}</span>
                 </h2>
-                <p className="text-sm text-[#737373] font-light">
-                  Tell us what you&apos;re building. We&apos;ll get back to you
-                  within 24 hours.
+                <p className="text-sm text-muted-foreground font-light">
+                  {t("services.contactSub")}
                 </p>
               </div>
             </div>
@@ -910,8 +911,8 @@ export default function ServicesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {/* Quick Contact */}
               <div>
-                <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-6">
-                  QUICK_CONTACT:
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-6">
+                  {t("services.quickContact")}
                 </span>
 
                 <div className="space-y-4 mb-8">
@@ -922,25 +923,25 @@ export default function ServicesPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 border border-[#262626] hover:border-[#25D366]/30 hover:bg-[#25D366]/5 transition-all group"
+                    className="flex items-center gap-4 p-4 border border-border hover:border-whatsapp/30 hover:bg-whatsapp/5 transition-all group"
                   >
-                    <div className="w-10 h-10 bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center">
+                    <div className="w-10 h-10 bg-whatsapp/10 border border-whatsapp/30 flex items-center justify-center">
                       <MessageCircle
                         size={18}
-                        className="text-[#25D366]"
+                        className="text-whatsapp"
                       />
                     </div>
                     <div className="flex-1">
-                      <span className="font-mono text-xs text-white block">
-                        WhatsApp — Ezra Odyn
+                      <span className="font-mono text-xs text-foreground block">
+                        {t("services.whatsappEzra")}
                       </span>
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         +254 705 156 757
                       </span>
                     </div>
                     <ArrowRight
                       size={14}
-                      className="text-[#737373] group-hover:text-[#25D366] transition-colors"
+                      className="text-muted-foreground group-hover:text-whatsapp transition-colors"
                     />
                   </a>
 
@@ -951,66 +952,66 @@ export default function ServicesPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 border border-[#262626] hover:border-[#25D366]/30 hover:bg-[#25D366]/5 transition-all group"
+                    className="flex items-center gap-4 p-4 border border-border hover:border-whatsapp/30 hover:bg-whatsapp/5 transition-all group"
                   >
-                    <div className="w-10 h-10 bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center">
+                    <div className="w-10 h-10 bg-whatsapp/10 border border-whatsapp/30 flex items-center justify-center">
                       <MessageCircle
                         size={18}
-                        className="text-[#25D366]"
+                        className="text-whatsapp"
                       />
                     </div>
                     <div className="flex-1">
-                      <span className="font-mono text-xs text-white block">
-                        WhatsApp — Mwenda
+                      <span className="font-mono text-xs text-foreground block">
+                        {t("services.whatsappMwenda")}
                       </span>
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         CEO, RedAppleKE — +254 780 142 171
                       </span>
                     </div>
                     <ArrowRight
                       size={14}
-                      className="text-[#737373] group-hover:text-[#25D366] transition-colors"
+                      className="text-muted-foreground group-hover:text-whatsapp transition-colors"
                     />
                   </a>
 
                   <a
                     href={`tel:+254705156757`}
-                    className="flex items-center gap-4 p-4 border border-[#262626] hover:border-[#a3e635]/30 hover:bg-[#a3e635]/5 transition-all group"
+                    className="flex items-center gap-4 p-4 border border-border hover:border-lime/30 hover:bg-lime/5 transition-all group"
                   >
-                    <div className="w-10 h-10 bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center">
-                      <Phone size={18} className="text-[#a3e635]" />
+                    <div className="w-10 h-10 bg-lime/10 border border-lime/30 flex items-center justify-center">
+                      <Phone size={18} className="text-lime" />
                     </div>
                     <div className="flex-1">
-                      <span className="font-mono text-xs text-white block">
-                        Call — Ezra Odyn
+                      <span className="font-mono text-xs text-foreground block">
+                        {t("services.callEzra")}
                       </span>
-                      <span className="font-mono text-[10px] text-[#737373]">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         +254 705 156 757
                       </span>
                     </div>
                     <ArrowRight
                       size={14}
-                      className="text-[#737373] group-hover:text-[#a3e635] transition-colors"
+                      className="text-muted-foreground group-hover:text-lime transition-colors"
                     />
                   </a>
                 </div>
 
                 {/* Process */}
-                <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-                  HOW_IT_WORKS:
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+                  {t("services.howItWorks")}
                 </span>
                 <div className="space-y-3">
                   {[
-                    "Reach out via WhatsApp or the form",
-                    "We discuss your project and requirements",
-                    "You receive a detailed quote",
-                    "We start building upon approval",
+                    t("services.works1"),
+                    t("services.works2"),
+                    t("services.works3"),
+                    t("services.works4"),
                   ].map((step, i) => (
                     <div key={i} className="flex items-start gap-3">
-                      <span className="font-mono text-[10px] text-[#a3e635] mt-1">
+                      <span className="font-mono text-[10px] text-lime mt-1">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-xs text-[#737373] font-light">
+                      <span className="text-xs text-muted-foreground font-light">
                         {step}
                       </span>
                     </div>
@@ -1020,18 +1021,18 @@ export default function ServicesPage() {
 
               {/* Contact Form */}
               <div>
-                <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-6">
-                  SEND_MESSAGE:
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-6">
+                  {t("services.sendMessage")}
                 </span>
 
                 {contactSubmitted ? (
-                  <div className="border border-[#a3e635]/30 bg-[#111111] p-8 text-center">
-                    <Check size={24} className="text-[#a3e635] mx-auto mb-4" />
-                    <h4 className="font-mono text-sm text-white mb-2">
-                      Message Sent
+                  <div className="border border-lime/30 bg-card p-8 text-center">
+                    <Check size={24} className="text-lime mx-auto mb-4" />
+                    <h4 className="font-mono text-sm text-foreground mb-2">
+                      {t("services.thanksTitle")}
                     </h4>
-                    <p className="text-xs text-[#737373] font-light mb-4">
-                      We&apos;ll get back to you within 24 hours.
+                    <p className="text-xs text-muted-foreground font-light mb-4">
+                      {t("services.thanksBody")}
                     </p>
                     <button
                       onClick={() => {
@@ -1046,9 +1047,9 @@ export default function ServicesPage() {
                           contactMethod: "whatsapp",
                         });
                       }}
-                      className="font-mono text-[10px] text-[#a3e635] hover:text-[#bef264] transition-colors"
+                      className="font-mono text-[10px] text-lime hover:text-lime-hover transition-colors"
                     >
-                      SEND_ANOTHER( )
+                      {t("services.sendAnother")}
                     </button>
                   </div>
                 ) : (
@@ -1063,8 +1064,8 @@ export default function ServicesPage() {
                             name: e.target.value,
                           })
                         }
-                        className="bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="Name"
+                        className="bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.name")}
                       />
                       <input
                         type="email"
@@ -1075,8 +1076,8 @@ export default function ServicesPage() {
                             email: e.target.value,
                           })
                         }
-                        className="bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="Email"
+                        className="bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.email")}
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
@@ -1089,8 +1090,8 @@ export default function ServicesPage() {
                             phone: e.target.value,
                           })
                         }
-                        className="bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                        placeholder="Phone"
+                        className="bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                        placeholder={t("services.phone")}
                       />
                       <select
                         value={contactForm.service}
@@ -1100,21 +1101,39 @@ export default function ServicesPage() {
                             service: e.target.value,
                           })
                         }
-                        className="bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
+                        className="bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
                       >
-                        <option value="">Service needed</option>
-                        <option value="web-development">Web Development</option>
-                        <option value="web-applications">
-                          Web Applications
+                        <option value="">{t("services.serviceNeeded")}</option>
+                        <option value="web-development">
+                          {translateLabel(locale, "Web Development")}
                         </option>
-                        <option value="e-commerce">E-Commerce</option>
-                        <option value="marketing">Marketing</option>
-                        <option value="social-media">Social Media</option>
-                        <option value="graphics">Graphics & Design</option>
-                        <option value="video">Video & Media</option>
-                        <option value="ai">AI Integration</option>
-                        <option value="software">Software</option>
-                        <option value="other">Other</option>
+                        <option value="web-applications">
+                          {translateLabel(locale, "Web Applications")}
+                        </option>
+                        <option value="e-commerce">
+                          {translateLabel(locale, "E-Commerce")}
+                        </option>
+                        <option value="marketing">
+                          {translateLabel(locale, "Marketing")}
+                        </option>
+                        <option value="social-media">
+                          {translateLabel(locale, "Social Media")}
+                        </option>
+                        <option value="graphics">
+                          {translateLabel(locale, "Graphics & Design")}
+                        </option>
+                        <option value="video">
+                          {translateLabel(locale, "Video & Media")}
+                        </option>
+                        <option value="ai">
+                          {translateLabel(locale, "AI Integration")}
+                        </option>
+                        <option value="software">
+                          {translateLabel(locale, "Software")}
+                        </option>
+                        <option value="other">
+                          {translateLabel(locale, "Other")}
+                        </option>
                       </select>
                     </div>
                     <textarea
@@ -1126,8 +1145,8 @@ export default function ServicesPage() {
                         })
                       }
                       rows={4}
-                      className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors resize-none"
-                      placeholder="Tell us about your project..."
+                      className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors resize-none"
+                      placeholder={t("services.projectPlaceholder")}
                     />
                     <input
                       type="text"
@@ -1138,13 +1157,13 @@ export default function ServicesPage() {
                           budget: e.target.value,
                         })
                       }
-                      className="w-full bg-[#0a0a0a] border border-[#262626] text-white font-mono text-sm px-4 py-3 focus:outline-none focus:border-[#a3e635] transition-colors"
-                      placeholder="Budget range (optional)"
+                      className="w-full bg-background border border-border text-foreground font-mono text-sm px-4 py-3 focus:outline-none focus:border-lime transition-colors"
+                      placeholder={t("services.budget")}
                     />
 
                     <div>
-                      <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-2">
-                        PREFERRED CONTACT:
+                      <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-2">
+                        {t("services.preferred")}
                       </span>
                       <div className="flex gap-3">
                         {["whatsapp", "email", "phone"].map((m) => (
@@ -1158,11 +1177,11 @@ export default function ServicesPage() {
                             }
                             className={`font-mono text-[10px] tracking-widest px-4 py-2 border transition-all ${
                               contactForm.contactMethod === m
-                                ? "bg-[#a3e635]/10 border-[#a3e635] text-[#a3e635]"
-                                : "border-[#262626] text-[#737373] hover:text-white"
+                                ? "bg-lime/10 border-lime text-lime"
+                                : "border-border text-muted-foreground hover:text-foreground"
                             }`}
                           >
-                            {m.toUpperCase()}
+                            {translateLabel(locale, m).toUpperCase()}
                           </button>
                         ))}
                       </div>
@@ -1170,10 +1189,10 @@ export default function ServicesPage() {
 
                     <button
                       onClick={handleContactSubmit}
-                      className="w-full bg-[#a3e635] text-[#0a0a0a] font-mono text-xs tracking-widest px-6 py-3 hover:bg-[#bef264] transition-colors flex items-center justify-center gap-2"
+                      className="w-full bg-lime text-lime-foreground font-mono text-xs tracking-widest px-6 py-3 hover:bg-lime-hover transition-colors flex items-center justify-center gap-2"
                     >
                       <Send size={14} />
-                      SEND_MESSAGE( )
+                      {t("services.sendMessageCta")}
                     </button>
                   </div>
                 )}

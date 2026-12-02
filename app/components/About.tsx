@@ -3,21 +3,23 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useI18n } from "./I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const topics = [
-  "AI Engineering",
-  "Software Architecture",
-  "Cybersecurity",
-  "Web Development",
-  "System Design",
-  "Databases",
-  "Programming",
-];
+const topicKeys = [
+  "about.topic1",
+  "about.topic2",
+  "about.topic3",
+  "about.topic4",
+  "about.topic5",
+  "about.topic6",
+  "about.topic7",
+] as const;
 
 export default function About() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -62,13 +64,13 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="py-24 px-6 lg:px-12 border-t border-[#262626]"
+      className="py-24 px-6 lg:px-12 border-t border-border"
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Section Label */}
         <div className="mb-12">
-          <span className="font-mono text-xs text-[#737373] tracking-widest">
-            {'// ABOUT'}
+          <span className="font-mono text-xs text-muted-foreground tracking-widest">
+            {t("about.label")}
           </span>
         </div>
 
@@ -76,45 +78,40 @@ export default function About() {
           {/* Left Column - Bio */}
           <div className="about-content">
             <div className="font-mono text-sm md:text-base leading-relaxed mb-8">
-              <span className="text-[#737373]">{'/**'}</span>
+              <span className="text-muted-foreground">{"/**"}</span>
               <br />
-              <span className="text-[#a3e635]">{' *'}</span>
-              <span className="text-white">{' FULL-STACK DEVELOPER.'}</span>
+              <span className="text-lime">{" *"}</span>
+              <span className="text-foreground">{` ${t("about.code1")}`}</span>
               <br />
-              <span className="text-[#a3e635]">{' *'}</span>
-              <span className="text-white">{' WRITING ABOUT WHAT I BUILD AND LEARN.'}</span>
+              <span className="text-lime">{" *"}</span>
+              <span className="text-foreground">{` ${t("about.code2")}`}</span>
               <br />
-              <span className="text-[#a3e635]">{' *'}</span>
-              <span className="text-white">{' SELF-TAUGHT. CURIOUS. PRACTICAL.'}</span>
+              <span className="text-lime">{" *"}</span>
+              <span className="text-foreground">{` ${t("about.code3")}`}</span>
               <br />
-              <span className="text-[#737373]">{' */'}</span>
+              <span className="text-muted-foreground">{" */"}</span>
             </div>
 
-            <p className="text-sm text-[#737373] leading-relaxed font-light mb-8">
-              I&apos;m Ezra — a self-taught developer who believes the best way to
-              understand something is to build it, break it, and write about it.
-              This publication is where I share deep dives into the technical
-              problems I encounter and the solutions I discover along the way.
+            <p className="text-sm text-muted-foreground leading-relaxed font-light mb-8">
+              {t("about.p1")}
             </p>
 
-            <p className="text-sm text-[#737373] leading-relaxed font-light mb-8">
-              Every article here is written from real experience — production
-              systems, debugging sessions, architecture decisions, and the kind
-              of hard-won knowledge that doesn&apos;t come from tutorials.
+            <p className="text-sm text-muted-foreground leading-relaxed font-light mb-8">
+              {t("about.p2")}
             </p>
 
             {/* Topics */}
             <div className="topics-grid">
-              <span className="font-mono text-[10px] text-[#737373] tracking-widest block mb-4">
-                TOPICS.MAP((T) =&gt;
+              <span className="font-mono text-[10px] text-muted-foreground tracking-widest block mb-4">
+                {t("about.topicsLabel")}
               </span>
               <div className="flex flex-wrap gap-2">
-                {topics.map((topic) => (
+                {topicKeys.map((key) => (
                   <span
-                    key={topic}
-                    className="topic-tag font-mono text-[10px] text-[#737373] px-3 py-1.5 border border-[#262626] hover:border-[#a3e635]/30 hover:text-[#a3e635] transition-all cursor-default"
+                    key={key}
+                    className="topic-tag font-mono text-[10px] text-muted-foreground px-3 py-1.5 border border-border hover:border-lime/30 hover:text-lime transition-all cursor-default"
                   >
-                    {topic}
+                    {t(key)}
                   </span>
                 ))}
               </div>
@@ -123,9 +120,9 @@ export default function About() {
 
           {/* Right Column - Visual */}
           <div className="relative">
-            <div className="relative aspect-[4/3] bg-[#111111] border border-[#262626] overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] via-[#0a0a0a] to-[#111111]">
-                <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#a3e635]/10 to-transparent" />
+            <div className="relative aspect-[4/3] bg-card border border-border overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-muted via-background to-card">
+                <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-lime/10 to-transparent" />
 
                 <svg className="absolute inset-0 w-full h-full opacity-20">
                   <defs>
@@ -138,8 +135,9 @@ export default function About() {
                       <path
                         d="M 30 0 L 0 0 0 30"
                         fill="none"
-                        stroke="#a3e635"
+                        stroke="currentColor"
                         strokeWidth="0.5"
+                        className="text-lime"
                       />
                     </pattern>
                   </defs>
@@ -148,10 +146,8 @@ export default function About() {
 
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <div className="font-mono text-6xl text-[#262626] mb-4">
-                      EZ
-                    </div>
-                    <div className="font-mono text-xs text-[#737373]">
+                    <div className="font-mono text-6xl text-border mb-4">EZ</div>
+                    <div className="font-mono text-xs text-muted-foreground">
                       &lt;EZRA.ODYN /&gt;
                     </div>
                   </div>
@@ -159,17 +155,17 @@ export default function About() {
               </div>
 
               <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
-                <span className="font-mono text-[10px] text-[#737373] tracking-widest">
-                  AUTHOR: EZRA ODYN
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
+                  {t("about.author")}
                 </span>
-                <span className="font-mono text-[10px] text-[#a3e635]">
-                  SELF-TAUGHT
+                <span className="font-mono text-[10px] text-lime">
+                  {t("hero.selfTaught")}
                 </span>
               </div>
             </div>
 
-            <div className="absolute -top-4 -right-4 bg-[#a3e635] text-[#0a0a0a] font-mono text-[10px] px-3 py-1 tracking-widest">
-              BUILDING IN PUBLIC
+            <div className="absolute -top-4 -right-4 bg-lime text-lime-foreground font-mono text-[10px] px-3 py-1 tracking-widest">
+              {t("about.building")}
             </div>
           </div>
         </div>

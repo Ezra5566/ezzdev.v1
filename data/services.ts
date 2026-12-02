@@ -30,7 +30,7 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "From simple business websites to complex web applications and custom platforms. We build digital products that work.",
     icon: "code",
-    color: "#a3e635",
+    color: "var(--cat-build)",
     services: [
       "web-development",
       "web-applications",
@@ -47,7 +47,7 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Digital marketing strategies and social media management that drive real business growth. Practical, measurable results.",
     icon: "trending-up",
-    color: "#60a5fa",
+    color: "var(--cat-grow)",
     services: ["digital-marketing", "social-media", "brand-promotion"],
   },
   {
@@ -57,7 +57,7 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Visual identity, branding systems, and design work that communicates effectively and looks professional.",
     icon: "palette",
-    color: "#f472b6",
+    color: "var(--cat-create)",
     services: ["logo-branding", "ui-ux-design", "graphics-design"],
   },
   {
@@ -67,7 +67,7 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Video production, editing, and motion graphics that capture attention and tell your story.",
     icon: "video",
-    color: "#a78bfa",
+    color: "var(--cat-media)",
     services: ["video-editing", "motion-graphics", "video-production"],
   },
   {
@@ -77,7 +77,7 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Advanced technical services — AI integrations, automation, system architecture, and technical consulting.",
     icon: "cpu",
-    color: "#fbbf24",
+    color: "var(--cat-technology)",
     services: [
       "ai-integration",
       "automation",

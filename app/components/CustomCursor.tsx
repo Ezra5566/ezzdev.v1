@@ -67,12 +67,18 @@ export default function CustomCursor() {
     };
   }, []);
 
-  // Update cursor size on hover
+  // Update cursor size on hover. The accent colour comes from the active theme
+  // tokens, so the cursor restyles itself when the theme changes.
   useEffect(() => {
+    const accent =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--lime")
+        .trim() || "#a3e635";
+
     if (isHovering) {
       gsap.to(cursorRingRef.current, {
         scale: 1.5,
-        borderColor: "#a3e635",
+        borderColor: accent,
         duration: 0.2,
       });
       gsap.to(cursorDotRef.current, {
@@ -82,7 +88,7 @@ export default function CustomCursor() {
     } else {
       gsap.to(cursorRingRef.current, {
         scale: 1,
-        borderColor: "#a3e635",
+        borderColor: accent,
         duration: 0.2,
       });
       gsap.to(cursorDotRef.current, {
@@ -102,7 +108,7 @@ export default function CustomCursor() {
       {/* Dot */}
       <div
         ref={cursorDotRef}
-        className={`fixed top-0 left-0 w-2 h-2 bg-[#a3e635] rounded-full pointer-events-none z-[9999] mix-blend-difference transition-opacity duration-200 ${
+        className={`fixed top-0 left-0 w-2 h-2 bg-lime rounded-full pointer-events-none z-[9999] mix-blend-difference transition-opacity duration-200 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
         style={{ transform: "translate(-50%, -50%)" }}
@@ -110,7 +116,7 @@ export default function CustomCursor() {
       {/* Ring */}
       <div
         ref={cursorRingRef}
-        className={`fixed top-0 left-0 w-10 h-10 border border-[#a3e635] rounded-full pointer-events-none z-[9998] transition-opacity duration-200 ${
+        className={`fixed top-0 left-0 w-10 h-10 border border-lime rounded-full pointer-events-none z-[9998] transition-opacity duration-200 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
         style={{ transform: "translate(-50%, -50%)" }}
