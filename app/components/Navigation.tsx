@@ -19,6 +19,7 @@ export default function Navigation() {
 
   const mainLinks: { label: MessageKey; href: string }[] = [
     { label: "nav.articles", href: "/" },
+    { label: "nav.work", href: "/work" },
     { label: "nav.services", href: "/services" },
     { label: "nav.about", href: "/#about" },
   ];
@@ -26,6 +27,7 @@ export default function Navigation() {
   const serviceLinks: { label: MessageKey; href: string }[] = [
     { label: "nav.articles", href: "/" },
     { label: "nav.services", href: "/services" },
+    { label: "nav.work", href: "/work" },
     { label: "nav.team", href: "/services#team" },
     { label: "nav.contact", href: "/services#contact" },
   ];
@@ -64,7 +66,8 @@ export default function Navigation() {
               const isActive =
                 link.href === pathname ||
                 (link.href === "/" && pathname === "/") ||
-                (link.href === "/services" && pathname.startsWith("/services"));
+                (link.href === "/services" && pathname.startsWith("/services")) ||
+                (link.href === "/work" && pathname.startsWith("/work"));
 
               return (
                 <Link

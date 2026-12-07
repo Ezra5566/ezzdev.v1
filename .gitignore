@@ -25,6 +25,9 @@
 .DS_Store
 *.pem
 
+# raw media sources (optimised output lives in public/work)
+/resource
+
 # debug
 npm-debug.log*
 yarn-debug.log*

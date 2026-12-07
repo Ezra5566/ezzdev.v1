@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Lock, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 
-const AUTHORIZED_EMAIL = "ezraakush@gmail.com";
+const AUTHORIZED_EMAILS = ["ezraakush@gmail.com", "ezraodyn@gmail.com"];
 const PASSCODE = "Dev#101";
 const STORAGE_KEY = "admin_auth";
 
@@ -28,7 +28,7 @@ export default function AdminGate({
     e.preventDefault();
     setError("");
 
-    if (email.toLowerCase().trim() !== AUTHORIZED_EMAIL) {
+    if (!AUTHORIZED_EMAILS.includes(email.toLowerCase().trim())) {
       setError("Invalid email");
       return;
     }

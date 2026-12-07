@@ -9,6 +9,7 @@ import PixelParticles from "./components/PixelParticles";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Articles from "./components/Articles";
+import WorkShowcase from "./components/WorkShowcase";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 
@@ -46,6 +47,7 @@ export default function Home() {
       {/* Main Content */}
       <div className="relative z-10">
         <Hero />
+        <WorkShowcase />
         <Articles />
         <About />
         <Footer />

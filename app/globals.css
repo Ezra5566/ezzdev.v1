@@ -510,3 +510,63 @@ select option {
     background-color: var(--card);
     color: var(--foreground);
 }
+
+/* ── Selected work ──────────────────────────────────────── */
+
+/* Capability ticker */
+.work-marquee {
+    display: flex;
+    width: max-content;
+    animation: workMarquee 42s linear infinite;
+}
+
+.work-marquee:hover {
+    animation-play-state: paused;
+}
+
+@keyframes workMarquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* Per-project accent, mixed with the theme foreground so it stays legible in
+   both paper and terminal palettes. */
+.text-project {
+    color: color-mix(in srgb, var(--project-accent) 62%, var(--foreground));
+}
+
+.border-project {
+    border-color: color-mix(in srgb, var(--project-accent) 34%, var(--border));
+}
+
+.bg-project {
+    background-color: var(--project-accent);
+}
+
+.work-rule {
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--project-accent) 70%, transparent),
+        transparent 70%
+    );
+}
+
+/* Case-study prose blocks stay quiet and readable */
+.work-copy p {
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+}
+
+.work-copy p:last-child {
+    margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-marquee {
+        animation: none;
+    }
+}

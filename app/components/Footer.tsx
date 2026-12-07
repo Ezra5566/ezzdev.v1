@@ -4,6 +4,7 @@ import { Github, Instagram, Rss, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "./I18nProvider";
 import type { MessageKey } from "../../lib/i18n";
+import { PERSONAL_EMAIL, STUDIO_EMAIL } from "../../lib/site";
 
 interface FooterLink {
   label: MessageKey;
@@ -42,6 +43,7 @@ export default function Footer() {
       title: "footer.company",
       links: [
         { label: "footer.services", href: "/services" },
+        { label: "work.footer", href: "/work" },
         { label: "footer.team", href: "/services#team" },
         { label: "footer.quote", href: "/services#quote" },
         { label: "footer.contact", href: "/services#contact" },
@@ -56,12 +58,15 @@ export default function Footer() {
           href: "https://instagram.com/typical_ezy",
           external: true,
         },
-        { label: "footer.rss", href: "#" },
+        { label: "footer.rss", href: "/rss.xml" },
       ],
     },
   ];
 
-  const legalLinks = ["TERMS.MD", "PRIVACY.MD"];
+  const legalLinks: { label: MessageKey; href: string }[] = [
+    { label: "footer.terms", href: "/terms" },
+    { label: "footer.privacy", href: "/privacy" },
+  ];
 
   return (
     <footer className="py-16 px-6 lg:px-12 border-t border-border">
@@ -103,16 +108,28 @@ export default function Footer() {
         {/* Divider */}
         <div className="border-t border-border pt-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap items-center gap-6">
               {legalLinks.map((link) => (
-                <a
-                  key={link}
-                  href="#"
+                <Link
+                  key={link.href}
+                  href={link.href}
                   className="font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors tracking-widest"
                 >
-                  {link}
-                </a>
+                  {t(link.label)}
+                </Link>
               ))}
+              <a
+                href={`mailto:${STUDIO_EMAIL}`}
+                className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest"
+              >
+                {STUDIO_EMAIL}
+              </a>
+              <a
+                href={`mailto:${PERSONAL_EMAIL}`}
+                className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest"
+              >
+                {PERSONAL_EMAIL}
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center justify-start md:justify-end gap-6">
@@ -136,7 +153,7 @@ export default function Footer() {
                   INSTAGRAM
                 </a>
                 <a
-                  href="#"
+                  href="/rss.xml"
                   className="font-mono text-[10px] text-muted-foreground hover:text-lime transition-colors tracking-widest flex items-center gap-1"
                 >
                   <Rss size={12} />

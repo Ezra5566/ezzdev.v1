@@ -3,6 +3,7 @@ import { Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { I18nProvider } from "./components/I18nProvider";
+import { SITE_URL } from "../lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -16,10 +17,35 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
+const defaultTitle = "Ezra Odyn | Developer, Writer & Tech Services";
+const defaultDescription =
+  "Technical publication on AI, software architecture, and cybersecurity — plus professional web development, marketing, design, and technology services.";
+
 export const metadata: Metadata = {
-  title: "Ezra Odyn | Developer, Writer & Tech Services",
-  description:
-    "Technical publication on AI, software architecture, and cybersecurity — plus professional web development, marketing, design, and technology services.",
+  metadataBase: new URL(SITE_URL),
+  title: defaultTitle,
+  description: defaultDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Ezra Odyn",
+    title: defaultTitle,
+    description: defaultDescription,
+    url: "/",
+    images: [
+      {
+        url: "/work/og/ezzdev.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ezra Odyn — selected work",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: ["/work/og/ezzdev.jpg"],
+  },
 };
 
 /**
